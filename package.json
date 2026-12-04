@@ -1,0 +1,29 @@
+{
+  "name": "nitido-pc",
+  "version": "0.5.0-beta.5",
+  "private": true,
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/natatgh/nitido-pc.git" },
+  "description": "Painel local de diagnóstico e armazenamento para Windows.",
+  "type": "module",
+  "files": [
+    "src",
+    "public",
+    "scripts",
+    "test",
+    "abrir.cmd",
+    "installer",
+    "CONTRIBUTING.md",
+    "SECURITY.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/start.js",
+    "test": "node --test",
+    "verify": "node scripts/check.js && node --test",
+    "build:beta": "node scripts/build-beta.js",
+    "sandbox": "node scripts/sandbox.js"
+  }
+}

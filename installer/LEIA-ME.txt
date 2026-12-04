@@ -1,0 +1,39 @@
+Nítido PC (Beta)
+
+Gratuito e de código aberto, sob a licença MIT (veja LICENSE.txt).
+
+Requisitos: Windows 10 ou 11, 64 bits. Não é preciso instalar o Node.js.
+O Node.js vai incluído; a licença dele está em runtime\LICENSE-Node.txt.
+A janela usa o componente Microsoft WebView2; licença e avisos em
+runtime\LICENSE-WebView2.txt e runtime\NOTICE-WebView2.txt.
+
+Instalar só para o seu usuário (não pede administrador)
+  Abra o arquivo NitidoPC-Setup, ou extraia este pacote e abra "Instalar.cmd".
+  Depois use o atalho "Nitido PC" no menu Iniciar.
+  Para remover: Configurações do Windows, Aplicativos instalados, Nítido PC.
+
+Usar sem instalar
+  Extraia a pasta inteira e abra "NitidoPC.exe". Se o Windows bloquear, use
+  "Abrir Nitido PC.cmd", que mostra uma janela preta: feche-a para encerrar.
+
+Durante o uso
+  O Nítido PC abre em janela própria. Fechar a janela encerra o programa.
+  Se o Windows não tiver o componente WebView2, o painel abre no navegador;
+  nesse caso, volte ou encerre pelo ícone perto do relógio (às vezes dentro
+  da seta de ícones ocultos).
+  Não há telemetria. A internet só é usada quando você pede atualizações
+  (pelo winget do Windows) ou por desinstaladores.
+  A varredura começa sozinha e só lê. O que ela encontra já vem marcado,
+  mas nada é movido sem você confirmar.
+
+Sobre esta versão Beta
+  - Os arquivos não são assinados digitalmente. O Windows pode mostrar um
+    aviso ao abrir um arquivo baixado de outro lugar.
+  - Limpeza e cópias vão para a Lixeira. O espaço só é liberado quando você
+    a esvazia (dá para fazer na tela Lixeira, segurando o botão), e depois
+    disso não há como restaurar.
+  - Restos é um palpite sobre pastas sem dono: confira antes de enviar.
+  - Desinstalar e atualizar programas não têm desfazer pelo app.
+  - Faça backup do que for importante antes de remover arquivos.
+  - Ajustes do Windows feitos pelo app continuam valendo depois de remover o
+    Nítido PC. Desfaça antes o que não quiser manter.

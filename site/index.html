@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>Nítido PC: veja o que ocupa seu Windows antes de limpar</title>
+<meta name="description" content="Painel gratuito e de código aberto para Windows: mostra o que ocupa espaço e só mexe no que você confirmar. Baixe a Beta.">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="sim/sim.css">
+<script type="module" src="site.js"></script>
+</head>
+<body>
+<a class="skip" href="#conteudo">Ir ao conteúdo</a>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="#conteudo"><img src="icone.svg" alt="" width="24" height="24">Nítido PC</a>
+    <nav aria-label="Seções">
+      <a href="#como">Como funciona</a>
+      <a href="#telas">Simulação</a>
+      <a href="#aberto">Código aberto</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+    <span class="state">Beta pública</span>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero wrap" aria-labelledby="titulo">
+    <div class="hero-text">
+      <p class="eyebrow">Limpeza com revisão para Windows</p>
+      <h1 id="titulo" class="headline"><span data-px>Veja antes.</span> <span data-px>Limpe depois.</span></h1>
+      <p class="lead">O Nítido PC mostra o que ocupa espaço no seu computador e só mexe no que você confirmar.</p>
+      <p class="actions">
+        <a class="button action" href="#telas">Experimentar aqui</a>
+        <a class="button line" href="https://github.com/natatgh/nitido-pc/releases">Baixar a Beta</a>
+        <a class="button line" href="#fica">O que ele não toca</a>
+      </p>
+      <p class="note">Gratuito e de código aberto. Sem assinatura digital ainda: o Windows pode avisar antes de abrir.</p>
+    </div>
+    <figure class="hero-shot">
+      <a id="mini" href="#telas" aria-label="Experimentar a simulação do console">
+        <img src="telas/inicio.png" width="1770" height="1170" fetchpriority="high" alt="Tela inicial do Nítido PC: 189 MB para revisar em 23 arquivos, com o botão Limpar.">
+      </a>
+      <figcaption>Console simulado com arquivos de demonstração. Toque para experimentar.</figcaption>
+    </figure>
+  </section>
+
+  <div class="wrap">
+    <ul class="frieze" aria-label="Três regras do app">
+      <li><strong>7 dias</strong><span>parado, no mínimo, para um temporário entrar na limpeza</span></li>
+      <li><strong>1 cópia</strong><span>de cada arquivo repetido sempre fica no lugar</span></li>
+      <li><strong>0 telemetria</strong><span>sem conta, sem anúncio e sem servidor nosso</span></li>
+    </ul>
+  </div>
+
+  <section id="como" class="chapter wrap split" aria-labelledby="como-titulo">
+    <div class="chapter-head">
+      <p class="eyebrow">Como funciona</p>
+      <h2 id="como-titulo">Quatro paradas entre procurar e liberar.</h2>
+      <p>Cada uma espera por você.</p>
+    </div>
+    <ol class="path">
+      <li><h3>Analisar</h3><p>A varredura só lê. Dá para cancelar, e o resultado parcial aparece marcado como parcial.</p></li>
+      <li><h3>Revisar</h3><p>Cada área mostra os arquivos e o tamanho. Desmarque o que quiser manter.</p></li>
+      <li><h3>Confirmar</h3><p>Na hora de mover, cada arquivo é conferido de novo. O que mudou fica onde está.</p></li>
+      <li><h3>Conferir</h3><p>Você vê quanto foi para a Lixeira. O espaço só volta quando ela é esvaziada, e a decisão é sua.</p></li>
+    </ol>
+  </section>
+
+  <section id="telas" class="chapter wrap" aria-labelledby="telas-titulo">
+    <div class="chapter-head row">
+      <div>
+        <p class="eyebrow">Simulação</p>
+        <h2 id="telas-titulo">Aperte Limpar sem medo.</h2>
+        <p>O console funciona aqui na página, com arquivos inventados. Nada é lido nem movido no seu computador.</p>
+      </div>
+      <div class="channels" role="tablist" aria-label="Canais da simulação">
+        <button type="button" role="tab" id="aba-inicio" aria-controls="visor" aria-selected="true" data-shot="inicio"><i>00</i>Início</button>
+        <button type="button" role="tab" id="aba-limpeza" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="limpeza"><i>01</i>Limpeza</button>
+        <button type="button" role="tab" id="aba-mapa" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="mapa"><i>02</i>Mapa</button>
+        <button type="button" role="tab" id="aba-copias" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="copias"><i>03</i>Cópias</button>
+      </div>
+    </div>
+    <div id="visor" class="screen" role="tabpanel" aria-labelledby="aba-inicio" tabindex="0">
+      <div id="simulador">
+        <img src="telas/inicio.png" width="1770" height="1170" loading="lazy" alt="Tela Início: total para revisar, disco antes e depois e botão Limpar.">
+      </div>
+      <div class="screen-foot">
+        <p id="visor-texto" aria-live="polite">Início: o total para revisar, o disco antes e depois e um botão só.</p>
+        <p class="tour" hidden>
+          <button id="assistir" class="button line" type="button">Assistir a uma limpeza</button>
+          <button id="recomecar" class="button line" type="button">Recomeçar</button>
+        </p>
+      </div>
+    </div>
+    <p class="real">Capturas do programa, com arquivos de demonstração:
+      <a href="telas/inicio.png">Início</a> <a href="telas/limpeza.png">Limpeza</a> <a href="telas/mapa.png">Mapa</a> <a href="telas/copias.png">Cópias</a></p>
+    <dl class="more">
+      <div><dt>Grandes e antigos</dt><dd>Os maiores arquivos parados, sem nada marcado de início.</dd></div>
+      <div><dt>Atualizar</dt><dd>Programas com versão nova pelo winget do Windows.</dd></div>
+      <div><dt>Desinstalar</dt><dd>Pelo desinstalador de cada programa.</dd></div>
+      <div><dt>Restos</dt><dd>Pastas que parecem sobra de programa removido. Nada vem marcado.</dd></div>
+      <div><dt>Ao ligar</dt><dd>O que abre junto com o Windows.</dd></div>
+      <div><dt>Ajustes</dt><dd>Preferências do seu usuário, com desfazer.</dd></div>
+      <div><dt>Ferramentas</dt><dd>Reparo e otimização do próprio Windows.</dd></div>
+      <div><dt>Relatório</dt><dd>Antes e depois de um atendimento, só com números.</dd></div>
+    </dl>
+  </section>
+
+  <section id="fica" class="chapter wrap ledger-block" aria-labelledby="fica-titulo">
+    <div class="chapter-head">
+      <p class="eyebrow">O que fica no lugar</p>
+      <h2 id="fica-titulo">Na dúvida, o arquivo não sai.</h2>
+      <p>E o motivo aparece na tela.</p>
+    </div>
+    <div>
+      <table class="ledger">
+        <thead><tr><th scope="col">Situação</th><th scope="col">O que o app faz</th></tr></thead>
+        <tbody>
+          <tr><td>Arquivo em uso por um programa</td><td>Fica</td></tr>
+          <tr><td>Alterado depois da análise</td><td>Fica</td></tr>
+          <tr><td>Link ou atalho de pasta que aponta para outro lugar</td><td>Fica</td></tr>
+          <tr><td>Windows não garante o envio à Lixeira</td><td>Fica</td></tr>
+          <tr><td>Disco removível, que não tem Lixeira</td><td>Fica</td></tr>
+          <tr><td>Última cópia de um arquivo repetido</td><td>Fica</td></tr>
+        </tbody>
+      </table>
+      <p class="warn">Duas ações não têm volta: apagar em definitivo, que existe só na tela Lixeira e exige segurar o botão, e desinstalar um programa.</p>
+    </div>
+  </section>
+
+  <section id="aberto" class="chapter wrap" aria-labelledby="aberto-titulo">
+    <div class="chapter-head">
+      <p class="eyebrow">Código aberto</p>
+      <h2 id="aberto-titulo">De graça, e dá para conferir.</h2>
+      <p>Quem mexe nos seus arquivos deve poder ser lido.</p>
+    </div>
+    <table class="terms">
+      <tbody>
+        <tr><th scope="row">Preço</th><td>Nenhum. Não há plano pago nem função bloqueada.</td></tr>
+        <tr><th scope="row">Licença</th><td>MIT: pode usar, estudar, modificar e repassar, sem garantia.</td></tr>
+        <tr><th scope="row">Código</th><td><a href="https://github.com/natatgh/nitido-pc">Repositório no GitHub</a></td></tr>
+        <tr><th scope="row">Ajuda</th><td>Relatos de erro, testes em outros computadores e correções.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="chapter wrap proof" aria-labelledby="estado-titulo">
+    <div class="chapter-head">
+      <p class="eyebrow">Estado da Beta</p>
+      <h2 id="estado-titulo">O que já conferimos, e o que não.</h2>
+    </div>
+    <div class="proof-columns">
+      <div>
+        <h3>Conferido</h3>
+        <ul>
+          <li>157 testes automatizados passando na versão 0.5.0-beta.5</li>
+          <li>30 de 30 passos de instalar, abrir, atualizar, usar e remover, em pasta e registro isolados</li>
+          <li>Limpeza e restauração com a Lixeira real e arquivos de teste</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Ainda falta</h3>
+        <ul class="pending">
+          <li>Testar em outros computadores, em conta sem administrador e no Windows 10</li>
+          <li>Atualizar, desinstalar, reparar e esvaziar a Lixeira em máquina de teste</li>
+          <li>Assinatura digital: o Windows pode avisar antes de instalar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="duvidas" class="chapter wrap split" aria-labelledby="duvidas-titulo">
+    <div class="chapter-head">
+      <p class="eyebrow">Dúvidas</p>
+      <h2 id="duvidas-titulo">Antes de confiar um botão de limpar.</h2>
+    </div>
+    <div class="faq">
+      <details><summary>Ele deixa o computador mais rápido?</summary><p>Não prometemos isso. O Nítido PC mostra e libera espaço; ganho de velocidade não foi medido.</p></details>
+      <details><summary>Limpei e o espaço não mudou. Por quê?</summary><p>O que foi para a Lixeira continua no disco. O espaço volta quando você a esvazia, e depois disso não dá para restaurar.</p></details>
+      <details><summary>Ele desliga antivírus ou proteções do Windows?</summary><p>Não. Também não ativa programas nem contorna anticheat.</p></details>
+      <details><summary>É de graça mesmo?</summary><p>Sim. O projeto é de código aberto, sob a licença MIT, sem anúncio, assinatura ou versão paga.</p></details>
+      <details><summary>O Windows avisou ao instalar. E agora?</summary><p>A Beta não é assinada. Baixe só da <a href="https://github.com/natatgh/nitido-pc/releases">página de versões</a> e confira o SHA-256 publicado junto. Se ficar em dúvida, não instale. Não desligue o antivírus.</p></details>
+      <details><summary>Meus dados saem do computador?</summary><p>O app não envia nada para nós. A internet é usada quando você pede para atualizar programas, ou por um desinstalador ou pelo reparo do próprio Windows. A janela usa o componente WebView2, que é da Microsoft e segue a política dela.</p></details>
+      <details><summary>Preciso instalar mais alguma coisa?</summary><p>Não precisa instalar o Node.js: vai junto. A janela usa o WebView2 do Windows; sem ele, o app abre no navegador.</p></details>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <div>
+      <p class="eyebrow">Próximo passo</p>
+      <p class="closing">Teste no seu computador e conte o que aconteceu.</p>
+      <p class="links"><a href="https://github.com/natatgh/nitido-pc/releases">Baixar a Beta</a> <a href="https://github.com/natatgh/nitido-pc">Ver o código</a> <a href="https://github.com/natatgh/nitido-pc/issues">Relatar um problema</a></p>
+    </div>
+    <p class="fine">Feito para Windows 10 e 11 de 64 bits; testado até agora em um computador com Windows 11. Esta página não usa cookies nem medição de visitas.</p>
+  </div>
+</footer>
+</body>
+</html>

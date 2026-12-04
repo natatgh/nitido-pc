@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+*.tgz
+vendor/
+# Internal notes: kept on the author's computer, not published.
+/docs/

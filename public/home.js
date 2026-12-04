@@ -1,0 +1,189 @@
+import { badge, byId, bytes, element, files, request, status, text } from './api-client.js';
+import { analyze, askToClean } from './cleanup.js';
+import { blocks, icons, mascot, pixelText, sprite } from './pixel.js';
+
+const ptTime = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short' });
+const diskBlocks = 48;
+const meterBlocks = 12;
+const megabyte = 1024 ** 2;
+const trophies = [
+  { name: 'Primeira faxina', goal: '1 arquivo na Lixeira', won: (score) => score.files >= 1 },
+  { name: 'Mão cheia', goal: '10 arquivos', won: (score) => score.files >= 10 },
+  { name: 'Peso pena', goal: '100 MB separados', won: (score) => score.bytes >= 100 * megabyte },
+  { name: 'Peso pesado', goal: '1 GB separado', won: (score) => score.bytes >= 1024 * megabyte },
+];
+
+let volume = null;
+let reviewable = null;
+let showAfter = false;
+
+function say(mood, line) {
+  byId('buddy').replaceChildren(sprite(mascot(mood), 'mascot ' + mood));
+  text('buddy-line', line);
+}
+
+function step(current) {
+  byId('quest').querySelectorAll('li').forEach((item) => {
+    const position = Number(item.dataset.step);
+    item.className = position < current ? 'done' : position === current ? 'now' : '';
+    if (position === current) item.setAttribute('aria-current', 'step');
+    else item.removeAttribute('aria-current');
+  });
+}
+
+function showTotal(value) {
+  const [number, unit = ''] = value === null ? ['—'] : bytes(value).split(/\s/);
+  pixelText(byId('home-found'), number, { led: true });
+  text('home-unit', unit);
+  blocks(byId('home-blocks'), 32, () => (value ? 'junk' : 'off'));
+}
+
+/** "Depois" is a projection: it assumes the files are moved and the bin emptied. */
+function drawDisk() {
+  const known = volume?.totalBytes > 0;
+  const share = (value) => (known ? Math.round((value / volume.totalBytes) * diskBlocks) : 0);
+  const used = share(known ? volume.totalBytes - volume.freeBytes : 0);
+  // Any amount to review lights at least one block, so it can be seen.
+  const junk = Math.min(used, reviewable ? Math.max(1, share(reviewable)) : 0);
+  blocks(byId('disk-blocks'), diskBlocks, (index) => {
+    if (index < used - junk) return 'used';
+    return index < used && !showAfter ? 'junk' : 'off';
+  });
+  byId('disk-blocks').setAttribute('aria-label', (showAfter ? 'Projeção depois da limpeza' : 'Disco agora') +
+    ': ' + (showAfter ? used - junk : used) + ' de ' + diskBlocks + ' blocos ocupados');
+  byId('disk-after-button').disabled = reviewable === null;
+  byId('disk-before-button').setAttribute('aria-pressed', String(!showAfter));
+  byId('disk-after-button').setAttribute('aria-pressed', String(showAfter));
+  text('disk-forecast', reviewable === null || !known ? 'A projeção aparece depois da varredura.' :
+    'Projeção: ' + bytes(volume.freeBytes + reviewable) + ' livres se você limpar o que foi listado e esvaziar a Lixeira.');
+}
+
+function meter(id, percent) {
+  const known = Number.isFinite(percent);
+  const lit = known ? Math.round((percent / 100) * meterBlocks) : 0;
+  blocks(byId(id + '-meter'), meterBlocks, (index) => (index >= lit ? 'off' : percent >= 85 ? 'hot' : 'on'), true);
+  pixelText(byId(id + '-value'), known ? percent + '%' : '—');
+}
+
+async function refresh() {
+  byId('refresh').disabled = true;
+  status('diagnostics-status', 'Lendo o diagnóstico…');
+  try {
+    const system = await request('/api/diagnostics');
+    volume = system.volume;
+    const known = volume?.totalBytes > 0;
+    meter('cpu', system.cpuPercent);
+    meter('memory', Math.round((1 - system.memoryFreeBytes / system.memoryTotalBytes) * 100));
+    meter('disk', known ? Math.round((1 - volume.freeBytes / volume.totalBytes) * 100) : null);
+    text('system-detail', system.platform + ' · ' + system.threads + ' processadores lógicos · ' +
+      bytes(system.memoryFreeBytes) + ' de memória disponíveis');
+    text('disk-detail', known ? bytes(volume.freeBytes) + ' livres de ' + bytes(volume.totalBytes) : 'Indisponível');
+    drawDisk();
+    status('diagnostics-status', 'Atualizado às ' + ptTime.format(new Date(system.collectedAt)) + '.');
+  } catch (error) {
+    status('diagnostics-status', error.message || 'Diagnóstico indisponível.', true);
+  } finally {
+    byId('refresh').disabled = false;
+  }
+}
+
+/** Trophies come only from the real history of what this app sent to the Recycle Bin. */
+export async function loadTrophies() {
+  try {
+    const { items } = await request('/api/trash/list', {});
+    badge('lixeira', items.length > 0);
+    const score = { files: items.length, bytes: items.reduce((total, item) => total + item.bytes, 0) };
+    text('trophy-score', score.files ? files(score.files) + ' no histórico da Lixeira · ' + bytes(score.bytes) :
+      'Nada na Lixeira pelo Nítido PC ainda.');
+    byId('trophies').replaceChildren(...trophies.map((trophy) => {
+      const won = trophy.won(score);
+      return element('li', { className: won ? 'won' : '' }, sprite(icons.trofeu, 'cup'),
+        element('strong', { textContent: trophy.name }),
+        element('span', { textContent: (won ? 'Conquistada · ' : 'Bloqueada · ') + trophy.goal }));
+    }));
+  } catch (error) {
+    text('trophy-score', error.message || 'Conquistas indisponíveis agora.');
+  }
+}
+
+/** Every scan updates the first screen, wherever it was started. */
+function showPlan({ detail: plan }) {
+  const count = plan.categories.reduce((total, category) => total + category.files, 0);
+  reviewable = plan.categories.reduce((total, category) => total + category.bytes, 0);
+  showTotal(reviewable);
+  // The projection is available at once, without waiting for new measures.
+  drawDisk();
+  text('home-detail', files(count) + ' sem alterações há pelo menos ' + plan.minimumAgeDays + ' dias. Estimativa.');
+  byId('home-categories').replaceChildren(...plan.categories.map((category) => element('li', {},
+    element('span', { textContent: category.label }),
+    element('strong', { textContent: category.available ? bytes(category.bytes) : 'Não há' }))));
+  showActions(count > 0);
+  step(count ? 2 : 1);
+  const found = count ? 'Achei coisa! Já marquei. É só apertar LIMPAR.' : 'Nada para limpar agora.';
+  say(count ? 'achou' : 'limpo', plan.cancelled ? 'Parei no meio. Nada veio marcado.' : found);
+  const partial = plan.categories.some((category) => category.partial) ? 'Leitura parcial em alguma área.' : 'Varredura concluída.';
+  status('home-status', plan.cancelled ? 'Varredura cancelada: resultado parcial.' : partial);
+}
+
+async function smartScan() {
+  byId('smart-scan').disabled = true;
+  byId('inicio').classList.add('scanning');
+  say('procurando', 'Vasculhando as pastas… um instante.');
+  status('home-status', 'Procurando arquivos que podem ser revisados…');
+  try {
+    await analyze('home-status');
+    await refresh();
+  } catch (error) {
+    say('pronto', 'Não consegui varrer. Veja a mensagem abaixo.');
+    status('home-status', error.message || 'Varredura indisponível.', true);
+  } finally {
+    byId('inicio').classList.remove('scanning');
+    byId('smart-scan').disabled = false;
+  }
+}
+
+/** After a scan, cleaning is the main action and scanning again steps back. */
+function showActions(found) {
+  byId('home-clean').hidden = !found;
+  byId('home-review').hidden = !found;
+  byId('home-selected').hidden = !found;
+  byId('smart-scan').classList.toggle('quiet', found);
+}
+
+function showSelection({ detail }) {
+  text('home-selected', 'Selecionado: ' + bytes(detail.size) + ' · ' + files(detail.count));
+  byId('home-clean').disabled = detail.count === 0;
+}
+
+/** After a cleanup the earlier total is stale. */
+function forget() {
+  reviewable = null;
+  showAfter = false;
+  showTotal(null);
+  text('home-detail', 'Faça uma nova varredura para medir.');
+  byId('home-categories').replaceChildren();
+  showActions(false);
+  status('home-status', '');
+  step(3);
+  say('limpo', 'Rodada feita! O espaço só volta quando a Lixeira for esvaziada.');
+  refresh();
+}
+
+export function setupHome() {
+  document.addEventListener('nitido:limpeza', forget);
+  byId('refresh').addEventListener('click', refresh);
+  byId('smart-scan').addEventListener('click', smartScan);
+  byId('home-clean').addEventListener('click', askToClean);
+  document.addEventListener('nitido:selecao', showSelection);
+  document.addEventListener('nitido:analise', showPlan);
+  byId('disk-before-button').addEventListener('click', () => { showAfter = false; drawDisk(); });
+  byId('disk-after-button').addEventListener('click', () => { showAfter = true; drawDisk(); });
+  byId('buddy').replaceChildren(sprite(mascot('pronto'), 'mascot pronto'));
+  showTotal(null);
+  step(1);
+  ['cpu', 'memory', 'disk'].forEach((id) => meter(id, null));
+  drawDisk();
+  refresh();
+  // Scanning only reads, so it starts by itself.
+  smartScan();
+}
