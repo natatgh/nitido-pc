@@ -39,6 +39,10 @@
           <div><h1 id="home-title" data-pixel>Início</h1></div>
           <button id="refresh" class="button" type="button">Atualizar medidas</button>
         </div>
+        <article id="version-notice" class="panel version-notice" aria-label="Versão do Nítido PC" hidden>
+          <p id="version-notice-text" role="status"></p>
+          <div id="version-notice-actions" class="controls"></div>
+        </article>
         <ol id="quest" class="quest" aria-label="Etapas da limpeza">
           <li data-step="1">Varrer</li><li data-step="2">Revisar</li><li data-step="3">Enviar à Lixeira</li>
         </ol>
@@ -367,6 +371,18 @@
         <p class="notice">O que pede administrador mostra a confirmação do Windows na hora. O Nítido PC continua sem privilégio.</p>
         <p id="tools-status" class="status" role="status"></p>
         <ul id="tool-items" class="groups"></ul>
+        <article class="panel version-card" aria-labelledby="version-title">
+          <p class="eyebrow">Nítido PC</p>
+          <h2 id="version-title">Versão <span id="version-current">…</span></h2>
+          <label class="version-auto"><input id="version-auto" type="checkbox" role="switch"> Procurar versão nova ao abrir</label>
+          <p class="file-meta">A busca consulta o GitHub. Nada sobre os seus arquivos é enviado, e nada é baixado nem instalado sozinho.</p>
+          <div class="controls">
+            <button id="version-check" class="button primary" type="button">Procurar versão nova</button>
+            <button id="version-open" class="button secondary" type="button" hidden>Abrir página de download</button>
+            <button id="version-notes" class="button secondary" type="button">Ver novidades</button>
+          </div>
+          <p id="version-status" class="status" role="status"></p>
+        </article>
       </section>
 
       <section id="relatorio" class="view" aria-labelledby="report-title" hidden>
@@ -401,6 +417,17 @@
         </article>
       </section>
     </main>
+  </div>
+  <div id="news" class="news" role="dialog" aria-modal="true" aria-labelledby="news-title" hidden>
+    <div class="panel news-box">
+      <button id="news-close" class="button news-x" type="button" aria-label="Fechar">×</button>
+      <div class="news-head"><span id="news-mascot"></span><h2 id="news-title">Novidades do Nítido PC</h2><p id="news-versions" class="file-meta"></p></div>
+      <div id="news-body" class="news-body" tabindex="0"></div>
+      <div class="news-foot">
+        <button id="news-all" class="button secondary" type="button">Todas as alterações ↗</button>
+        <button id="news-ok" class="button primary" type="button">Entendi</button>
+      </div>
+    </div>
   </div>
   </div>
 </body>

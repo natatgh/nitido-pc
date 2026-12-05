@@ -57,6 +57,22 @@ test('atualiza uma instalação anterior sem manter arquivos antigos do programa
   await assert.rejects(stat(join(options.target, 'app', 'antigo.js')), { code: 'ENOENT' });
 });
 
+test('anota a versão substituída, e reinstalar a mesma não apaga a anotação', async (context) => {
+  const options = await fixture(context);
+  const createShortcut = async () => {};
+  const manifest = (version) => writeFile(join(options.source, 'app', 'package.json'), JSON.stringify({ version }));
+  const replaced = () => read(options.target, 'app', 'anterior.json');
+  await manifest('1.0.0');
+  await install({ ...options, createShortcut });
+  await assert.rejects(replaced(), { code: 'ENOENT' });
+
+  await manifest('1.1.0');
+  await install({ ...options, createShortcut });
+  await install({ ...options, createShortcut });
+
+  assert.deepEqual(JSON.parse(await replaced()), { version: '1.0.0' });
+});
+
 test('fecha o app aberto antes de atualizar e não mexe se ele continuar aberto', async (context) => {
   const options = await fixture(context);
   const createShortcut = async () => {};

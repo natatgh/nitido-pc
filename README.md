@@ -1,6 +1,6 @@
 # Nítido PC
 
-Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.5 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo outros discos), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
+Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.6 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo outros discos), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
 
 ## Baixar
 
@@ -37,6 +37,7 @@ A partir do repositório, com Windows e Node.js 22 ou superior, sem administrado
 - **Lixeira:** o que o app enviou, agrupado por limpeza, com restauração de um arquivo ou do grupo inteiro no local original. Nada é sobrescrito. Também dá para apagar em definitivo o que o app enviou, ou esvaziar a Lixeira inteira do Windows, sempre segurando o botão. O histórico fica em `%LOCALAPPDATA%\NitidoPC\historico.json`.
 - **Ao ligar:** programas das chaves Run e das pastas Inicializar. Os itens do seu usuário podem ser desligados e religados, na mesma chave usada pelo Gerenciador de Tarefas; os de todos os usuários pedem a confirmação de administrador do Windows na hora. Tarefas agendadas e serviços não entram.
 - **Ajustes:** preferências do usuário atual (aceleração do mouse, repetição de teclas, transparência e animações), uma por vez. O valor anterior é guardado em `%LOCALAPPDATA%\NitidoPC\ajustes.json` antes da mudança, e **Desfazer** devolve esse valor sem passar por cima do que foi alterado fora do app.
+- **Versões:** o app avisa quando há versão nova (se você aceitar) e, depois de atualizar, mostra o que mudou. As notas vão dentro do app (`src/notes.js`).
 - **Ferramentas:** limpar o cache de DNS e, com a confirmação de administrador do Windows a cada vez, verificar e reparar arquivos (DISM e SFC) e otimizar o disco do Windows. Rodam em segundo plano, uma por vez.
 - **Relatório:** marca o antes de um atendimento e gera um arquivo HTML com o disco livre antes e agora, o que foi enviado à Lixeira por área, restaurado ou apagado. Sem nomes de arquivos e sem medir desempenho. Pensado para quem cuida do computador de outras pessoas.
 
@@ -48,7 +49,7 @@ A partir do repositório, com Windows e Node.js 22 ou superior, sem administrado
 
 ## Privacidade e limites
 
-O processo escuta apenas no endereço de loopback e não tem telemetria nem servidor próprio. A internet só é usada quando você pede em **Atualizar** (o `winget` do Windows consulta as fontes dele e baixa os instaladores), ou pelo que um desinstalador ou o reparo do Windows fizerem por conta própria. As varreduras têm limite de tempo e de itens e avisam quando são parciais. O JSON exportado inclui nomes e caminhos relativos dos maiores arquivos; confira antes de compartilhar. Use uma janela do app por vez. O histórico guarda até 10 mil itens; os mais antigos saem dele, mas continuam na Lixeira do Windows.
+O processo escuta apenas no endereço de loopback e não tem telemetria nem servidor próprio. A internet só é usada quando você pede em **Atualizar** (o `winget` do Windows consulta as fontes dele e baixa os instaladores), quando procura uma versão nova do Nítido PC, ou pelo que um desinstalador ou o reparo do Windows fizerem por conta própria. A busca de versão nova consulta a API do GitHub, que vê o seu endereço de internet, como em qualquer site; nada sobre os seus arquivos é enviado. Ela só acontece pelo botão em **Ferramentas** ou ao abrir, se você aceitar a pergunta da tela **Início**. Nada é baixado nem instalado sozinho. As varreduras têm limite de tempo e de itens e avisam quando são parciais. O JSON exportado inclui nomes e caminhos relativos dos maiores arquivos; confira antes de compartilhar. Use uma janela do app por vez. O histórico guarda até 10 mil itens; os mais antigos saem dele, mas continuam na Lixeira do Windows.
 
 ## Desenvolver
 

@@ -14,6 +14,7 @@ import { loadPrograms, setupPrograms } from './programs.js';
 import { openUpdates, setupUpdates } from './updates.js';
 import { loadTweaks, setupTweaks } from './tweaks.js';
 import { setupWindow } from './window.js';
+import { setupVersion } from './version.js';
 
 const areas = [
   ['downloads', 'Downloads'], ['documents', 'Documentos'], ['desktop', 'Área de Trabalho'],
@@ -122,3 +123,4 @@ setupTweaks();
 setupReport();
 window.addEventListener('hashchange', showView);
 showView();
+setupVersion();

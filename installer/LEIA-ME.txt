@@ -22,7 +22,9 @@ Durante o uso
   nesse caso, volte ou encerre pelo ícone perto do relógio (às vezes dentro
   da seta de ícones ocultos).
   Não há telemetria. A internet só é usada quando você pede atualizações
-  (pelo winget do Windows) ou por desinstaladores.
+  (pelo winget do Windows), por desinstaladores, ou para saber se há versão
+  nova do Nítido PC: pelo botão em Ferramentas, ou ao abrir, se você aceitar.
+  Essa busca consulta o GitHub e não baixa nem instala nada.
   A varredura começa sozinha e só lê. O que ela encontra já vem marcado,
   mas nada é movido sem você confirmar.
 

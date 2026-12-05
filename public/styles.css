@@ -414,3 +414,24 @@ ol:not(.quest) { margin: 8px 0 0; padding-left: 22px; color: var(--muted); }
 .window-button.fechar::after { rotate: -45deg; }
 .window-button.fechar:hover::before, .window-button.fechar:hover::after { background: #17141f; }
 @media (max-width: 720px) { .own-window .console { padding: 0 4px 4px; } .own-window .plate { overflow: hidden; white-space: nowrap; letter-spacing: .08em; } }
+
+/* new versions: the notice on Início, the card in Ferramentas and the notes after an update */
+.version-notice { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; border-color: var(--accent); }
+.version-notice p { flex: 1; min-width: 240px; font-size: .86rem; }
+.version-card { display: grid; gap: 10px; justify-items: start; }
+.version-auto { display: flex; align-items: center; gap: 10px; min-height: 32px; cursor: pointer; }
+.news { position: fixed; inset: 40px 0 0; z-index: 20; display: grid; place-items: center; padding: 16px; background: #05040bd9; }
+.news-box { position: relative; display: flex; flex-direction: column; gap: 14px; width: min(520px, 100%); max-height: 100%; border-color: var(--accent); }
+.news-x { position: absolute; top: 12px; right: 12px; padding: 4px 11px; font-size: 1rem; }
+.news-head { display: grid; justify-items: center; gap: 8px; text-align: center; }
+.news-head .mascot { width: 60px; }
+.news-body { display: grid; gap: 10px; min-height: 80px; overflow-y: auto; padding-right: 6px; }
+.news-body h3 { margin: 0; }
+.news-body ul { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.news-body li { position: relative; padding-left: 20px; font-size: .9rem; }
+.news-body li::before { content: ""; position: absolute; left: 2px; top: .55em; width: 8px; height: 3px; background: var(--muted); }
+.news-body li p { color: var(--muted); font-size: .84rem; }
+.news-after { display: grid; gap: 10px; padding: 12px 14px; border: 2px solid var(--junk-deep); border-radius: 10px; background: #ffd16614; }
+.news-after h3 { color: var(--junk); }
+.news-section { display: flex; align-items: center; gap: 8px; font: 700 .78rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-strong); }
+.news-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-bottom: 4px; }

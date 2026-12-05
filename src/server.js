@@ -11,6 +11,7 @@ import { windowsBin } from './recycle.js';
 import { createLeftovers } from './leftovers.js';
 import { createPrograms } from './programs.js';
 import { createReport } from './report.js';
+import { createReleases } from './releases.js';
 import { begin, progressReader } from './progress.js';
 import { createUpdates } from './updates.js';
 import { createMaintenance } from './maintenance.js';
@@ -22,7 +23,7 @@ import { areas, scanArea } from './storage.js';
 
 const templates = new Map([
   ['/', ['index.html', 'text/html']],
-  ...['app', 'api-client', 'home', 'cleanup', 'diskmap', 'copies', 'large', 'trash', 'restore', 'startup', 'tweaks', 'tools', 'updates', 'programs', 'leftovers', 'terminal', 'app-icons', 'report', 'hold', 'pixel', 'window']
+  ...['app', 'api-client', 'home', 'cleanup', 'diskmap', 'copies', 'large', 'trash', 'restore', 'startup', 'tweaks', 'tools', 'updates', 'programs', 'leftovers', 'terminal', 'app-icons', 'report', 'hold', 'pixel', 'window', 'version']
     .map((name) => ['/' + name + '.js', [name + '.js', 'application/javascript']]),
   ['/styles.css', ['styles.css', 'text/css']],
 ]);
@@ -38,12 +39,14 @@ const dataFolder = join(homedir(), 'AppData', 'Local', 'NitidoPC');
 const historyFile = join(dataFolder, 'historico.json');
 const backupFile = join(dataFolder, 'ajustes.json');
 const reportFile = join(dataFolder, 'atendimento.json');
+const versionFile = join(dataFolder, 'atualizacao.json');
 
 export function localServer({
   registeredAreas = areas, overview = diagnostics, bin = windowsBin(), trash = createTrash({ bin, store: fileStore(historyFile) }),
   cleanup = createCleanup({ bin, trash }), diskMap = createDiskMap({ bin, trash }),
   startup = createStartup(), tweaks = createTweaks({ store: jsonStore(backupFile) }), tools = createMaintenance(), updates = createUpdates(), programs = createPrograms(), leftovers = createLeftovers({ bin, trash }),
   report = createReport({ store: jsonStore(reportFile), trash }),
+  releases = createReleases({ store: jsonStore(versionFile) }),
   token = randomBytes(24).toString('hex'),
 } = {}) {
   let busy = false;
@@ -53,7 +56,7 @@ export function localServer({
     analysis?.abort();
     return { cancelled: running };
   };
-  const services = { cleanup, map: diskMap, trash, startup, tweaks, tools, updates, programs, leftovers, report, progress: { ...progressReader, cancel } };
+  const services = { cleanup, map: diskMap, trash, startup, tweaks, tools, updates, programs, leftovers, report, version: releases, progress: { ...progressReader, cancel } };
 
   // Changes still being made, whether or not anyone is waiting for the answer.
   const pending = new Set();
@@ -122,7 +125,7 @@ export function localServer({
         // Listing the history changes no files, so it does not wait for a running scan.
         // The same holds for tweaks and startup items: listing them only reads.
         const reading = (action === 'list' && ['trash', 'tweaks', 'startup'].includes(name)) ||
-          (action === 'info' && name === 'trash') || (action === 'areas' && name === 'map') || name === 'progress' || name === 'report';
+          (action === 'info' && name === 'trash') || (action === 'areas' && name === 'map') || name === 'progress' || name === 'report' || name === 'version';
         // Maintenance runs in the background and keeps its own turn.
         if (reading || ['tools', 'updates', 'programs'].includes(name)) await work();
         else await exclusive(response, work);
@@ -142,7 +145,7 @@ export function localServer({
     try {
       const origin = 'http://' + allowedHost;
       const path = new URL(request.url, origin).pathname;
-      const post = /^\/api\/(cleanup|map|trash|startup|tweaks|tools|updates|programs|leftovers|report|progress)\/(.*)$/.exec(path);
+      const post = /^\/api\/(cleanup|map|trash|startup|tweaks|tools|updates|programs|leftovers|report|progress|version)\/(.*)$/.exec(path);
       if (post) {
         await handleAction(request, response, post.slice(1), origin);
         return;

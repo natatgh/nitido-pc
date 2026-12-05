@@ -135,6 +135,23 @@ async function entries(folder) {
 }
 
 /** Copies the unpacked package for the current user. Only ever replaces a previous install. */
+async function versionIn(file) {
+  try {
+    const { version } = JSON.parse(await readFile(file, 'utf8'));
+    return typeof version === 'string' ? version : null;
+  } catch {
+    // No earlier install, or one without this note: there is nothing to compare with.
+    return null;
+  }
+}
+
+/** The version this install replaces. Installing the same one again keeps the earlier note. */
+async function replacedBy(source, target) {
+  const installed = await versionIn(join(target, 'app', 'package.json'));
+  const coming = await versionIn(join(source, 'app', 'package.json'));
+  return installed === coming ? versionIn(join(target, 'app', 'anterior.json')) : installed;
+}
+
 export async function install({
   source, target, shortcutDir, createShortcut = windowsShortcut, register = async () => {}, close = async () => true,
 }) {
@@ -153,6 +170,7 @@ export async function install({
   if (present.includes(program) && !await close(target)) throw stillOpen();
   await mkdir(target, { recursive: true });
   await writeFile(join(target, marker), '');
+  const before = await replacedBy(source, target);
   // Everything is copied aside first, so a failed copy leaves the previous install working.
   const staged = join(target, '.novo');
   await rm(staged, { recursive: true, force: true });
@@ -167,6 +185,8 @@ export async function install({
   await rm(join(target, 'app'), { recursive: true, force: true });
   for (const name of ['runtime', 'app']) await rename(join(staged, name), join(target, name));
   await rm(staged, { recursive: true, force: true });
+  // Lets the new version tell what changed since the one it replaced.
+  if (before) await writeFile(join(target, 'app', 'anterior.json'), JSON.stringify({ version: before }));
   for (const name of loose) await cp(join(source, name), join(target, name));
   await cp(join(source, 'app', 'Desinstalar.cmd'), join(target, 'Desinstalar.cmd'));
   await mkdir(shortcutDir, { recursive: true });
