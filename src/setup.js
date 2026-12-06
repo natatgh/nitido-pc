@@ -202,6 +202,7 @@ async function main() {
   // Another key is only used by the install test.
   const key = env.NITIDO_CHAVE_APPS || appKey;
   if (process.argv.includes('--desinstalar')) {
+    await rm(join(root, 'atualizacao-resultado.json'), { force: true });
     await removeShortcut({ target: root, shortcutDir });
     await unregisterApp({ target: root, key });
     await removeWindowData(env.NITIDO_DADOS_JANELA || join(env.LOCALAPPDATA, 'NitidoPC', 'janela'))

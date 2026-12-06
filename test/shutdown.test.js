@@ -40,6 +40,50 @@ function send(port, path) {
 const settledWithin = (promise, milliseconds = 150) =>
   Promise.race([promise.then(() => true), wait(milliseconds, false)]);
 
+test('a atualização espera uma manutenção em segundo plano sem fechar o app', async (context) => {
+  const job = gate();
+  let installs = 0;
+  const { port } = await start(context, {
+    tools: { start: async () => ({}), settled: () => job.promise },
+    releases: { install: async () => { installs += 1; return { started: true }; } },
+  });
+  const [maintenance] = await once(send(port, '/api/tools/start'), 'response'); maintenance.resume();
+  const [blocked] = await once(send(port, '/api/version/install'), 'response'); blocked.resume();
+  assert.equal(blocked.statusCode, 409);
+  assert.equal(installs, 0);
+  job.open();
+});
+
+test('a atualização não interrompe uma análise em andamento', async (context) => {
+  const entered = gate();
+  const release = gate();
+  let installs = 0;
+  const { port } = await start(context, {
+    cleanup: { preview: async () => { entered.open(); await release.promise; return {}; } },
+    releases: { install: async () => { installs += 1; return { started: true }; } },
+  });
+  const scan = send(port, '/api/cleanup/preview');
+  await entered.promise;
+  const [blocked] = await once(send(port, '/api/version/install'), 'response'); blocked.resume();
+  assert.equal(blocked.statusCode, 409);
+  assert.equal(installs, 0);
+  release.open();
+  const [finished] = await once(scan, 'response'); finished.resume();
+});
+
+test('depois de preparar a atualização, recusa novas alterações até reiniciar', async (context) => {
+  let changes = 0;
+  const { port } = await start(context, {
+    releases: { install: async () => ({ started: true }) },
+    startup: { toggle: async () => { changes += 1; return {}; } },
+  });
+  const [updated] = await once(send(port, '/api/version/install'), 'response'); updated.resume();
+  assert.equal(updated.statusCode, 200);
+  const [blocked] = await once(send(port, '/api/startup/toggle'), 'response'); blocked.resume();
+  assert.equal(blocked.statusCode, 409);
+  assert.equal(changes, 0);
+});
+
 test('encerrar espera a movimentação em andamento, mesmo com a janela já fechada', async (context) => {
   const entered = gate();
   const release = gate();

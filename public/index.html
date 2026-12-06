@@ -386,9 +386,11 @@
           <p class="eyebrow">Nítido PC</p>
           <h2 id="version-title">Versão <span id="version-current">…</span></h2>
           <label class="version-auto"><input id="version-auto" type="checkbox" role="switch"> Procurar versão nova ao abrir</label>
-          <p class="file-meta">A busca consulta o GitHub. Nada sobre os seus arquivos é enviado, e nada é baixado nem instalado sozinho.</p>
+          <label class="version-auto"><input id="version-auto-update" type="checkbox" role="switch"> Baixar e instalar atualizações automaticamente</label>
+          <p class="file-meta">Com a atualização automática ativada, o app baixa do GitHub, confere o pacote e reinicia para instalar. Aguarda as tarefas em andamento e mantém o histórico. Nada sobre os seus arquivos é enviado. A versão sem instalar usa download manual.</p>
           <div class="controls">
             <button id="version-check" class="button primary" type="button">Procurar versão nova</button>
+            <button id="version-install" class="button primary" type="button" hidden>Atualizar agora</button>
             <button id="version-open" class="button secondary" type="button" hidden>Abrir página de download</button>
             <button id="version-notes" class="button secondary" type="button">Ver novidades</button>
           </div>

@@ -5,11 +5,12 @@
  * The main flow always runs on a made-up profile, so only files created here are moved.
  */
 import { spawn, spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { basename, join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
@@ -18,6 +19,7 @@ const { values } = parseArgs({
   options: {
     setup: { type: 'string' }, zip: { type: 'string' }, relatorio: { type: 'string' },
     'previous-setup': { type: 'string' },
+    'self-update': { type: 'boolean', default: false },
     'maquina-descartavel': { type: 'boolean', default: false },
   },
 });
@@ -172,6 +174,40 @@ async function install(label, setup = values.setup) {
   check(label, result.code === 0 && existsSync(program), 'código ' + result.code + (result.output ? ' · ' + result.output.trim() : ''));
 }
 
+/** Real detached updater and installer, using the local package as a controlled download. */
+async function selfUpdate() {
+  if (real) throw new Error('O teste do atualizador automático usa apenas destino isolado.');
+  const { createSelfUpdater } = await import('../src/self-update.js');
+  const { version } = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const name = basename(values.setup);
+  const bytes = await readFile(resolve(values.setup));
+  const digest = createHash('sha256').update(bytes).digest('hex');
+  const url = 'https://github.com/natatgh/nitido-pc/releases/download/v' + version + '/' + name;
+  const updater = createSelfUpdater({
+    target, temp: base, environment: profileEnvironment, isRehearsing: () => false,
+    fetcher: async (address) => new Response(address.endsWith('.sha256') ? digest + '  ' + name + '\n' : bytes),
+  });
+  const result = await updater.install({ assets: [
+    { name, digest: 'sha256:' + digest, size: bytes.length, state: 'uploaded', browser_download_url: url },
+    { name: name + '.sha256', state: 'uploaded', browser_download_url: url + '.sha256' },
+  ] }, version);
+  check('o atualizador verifica o download e inicia o processo separado', result.started === true);
+  check('o processo separado instala a versão esperada', await until(async () => {
+    try {
+      const installed = JSON.parse(await readFile(join(target, 'app', 'package.json'), 'utf8'));
+      const state = JSON.parse(await readFile(join(target, 'atualizacao-resultado.json'), 'utf8'));
+      return installed.version === version && state.status === 'complete';
+    } catch { return false; }
+  }, 90));
+  let pid = 0;
+  check('o atualizador reabre o programa instalado', await until(() => {
+    pid = Number(powershell("(Get-CimInstance Win32_Process -Filter \"Name='NitidoPC.exe'\" | Where-Object { $_.ExecutablePath -eq '" + program + "' } | Select-Object -First 1).ProcessId"));
+    return pid > 0 && panelOf(pid) > 0;
+  }));
+  await run(program, ['/encerrar'], profileEnvironment);
+  await until(() => !alive(pid));
+}
+
 async function installAndInspect() {
   await install('instala com um único arquivo, sem janela', values['previous-setup'] || values.setup);
   check('o Node.js e a licença vão junto', existsSync(join(target, 'runtime', 'node.exe')) && existsSync(join(target, 'runtime', 'LICENSE-Node.txt')) && existsSync(join(target, 'LICENSE.txt')));
@@ -192,7 +228,8 @@ async function openAndUpdate() {
   check('abrir de novo reaproveita o que está aberto', second.code === 0 && panels(first.child.pid) === 1);
 
   await writeFile(join(target, 'app', 'sobra-antiga.js'), '// versão anterior');
-  await install('atualiza por cima com o app aberto');
+  if (values['self-update']) await selfUpdate();
+  else await install('atualiza por cima com o app aberto');
   check('a atualização fechou o app e o painel', await until(() => !alive(first.child.pid) && !alive(first.node)));
   check('a atualização não deixa arquivos antigos', !existsSync(join(target, 'app', 'sobra-antiga.js')));
   if (values['previous-setup']) {

@@ -54,12 +54,12 @@ test('sem a pessoa aceitar, abrir o app não usa a internet', async () => {
 
 test('guarda a escolha e então verifica ao abrir', async () => {
   const { releases, asked } = service({ list: [release('v0.5.0-beta.6')] });
-  assert.deepEqual(await releases.read(), { current: '0.5.0-beta.5', auto: null, found: null, news: null });
+  assert.deepEqual(await releases.read(), { current: '0.5.0-beta.5', auto: null, autoUpdate: false, canInstall: false, updateError: null, found: null, news: null });
 
   await releases.choose({ auto: true });
   const answer = await releases.check({ automatic: true });
 
-  assert.deepEqual(answer, { current: '0.5.0-beta.5', auto: true, found: '0.5.0-beta.6', news: null });
+  assert.deepEqual(answer, { current: '0.5.0-beta.5', auto: true, autoUpdate: false, canInstall: false, updateError: null, found: '0.5.0-beta.6', news: null });
   assert.equal(asked.length, 1);
   assert.equal(asked[0].url, 'https://api.github.com/repos/natatgh/nitido-pc/releases?per_page=30');
   assert.equal(asked[0].options.headers['User-Agent'], 'nitido-pc');

@@ -13,7 +13,7 @@ export const actions = Object.freeze({
   leftovers: ['find', 'remove'],
   report: ['read', 'start', 'finish'],
   progress: ['read', 'cancel'],
-  version: ['read', 'choose', 'check', 'notes', 'seen', 'open', 'changes'],
+  version: ['read', 'choose', 'check', 'install', 'notes', 'seen', 'open', 'changes'],
 });
 
 export async function readBody(request) {
@@ -49,7 +49,7 @@ export const changing = new Set([
   'cleanup/execute', 'cleanup/restore', 'map/remove', 'map/removeLarge', 'leftovers/remove',
   'trash/restore', 'trash/restoreBatch', 'trash/purge', 'trash/empty', 'startup/toggle', 'tweaks/apply', 'tweaks/undo',
   'tools/start', 'updates/update', 'programs/uninstall', 'report/start', 'report/finish',
-  'version/choose', 'version/seen',
+  'version/choose', 'version/seen', 'version/install',
 ]);
 
 export function runAction(service, action, body, context) {

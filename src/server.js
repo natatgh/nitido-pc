@@ -50,6 +50,7 @@ export function localServer({
   token = randomBytes(24).toString('hex'),
 } = {}) {
   let busy = false;
+  let updating = false;
   let analysis = null;
   const cancel = async () => {
     const running = Boolean(analysis);
@@ -103,11 +104,18 @@ export function localServer({
     } else {
       try {
         const body = await readBody(request);
+        const actionKey = name + '/' + action;
+        if (updating && changing.has(actionKey)) throw new RequestError('O app está reiniciando para atualizar.', 409);
+        if (actionKey === 'version/install' && pending.size) {
+          throw new RequestError('Aguarde a tarefa em andamento terminar antes de atualizar.', 409);
+        }
         const perform = async () => {
           const controller = cancellable.has(name + '/' + action) ? new AbortController() : null;
           if (controller) analysis = controller;
           try {
             const result = await runAction(services[name], action, body, controller ? { signal: controller.signal } : undefined);
+            if (actionKey === 'version/install' && result.started) updating = true;
+            if (name === 'version' && result.updateError) updating = false;
             // Added to the open service visit, if there is one, before the screen asks for it.
             await report.observe(name + '/' + action, result);
             json(response, 200, result);
@@ -125,7 +133,7 @@ export function localServer({
         // Listing the history changes no files, so it does not wait for a running scan.
         // The same holds for tweaks and startup items: listing them only reads.
         const reading = (action === 'list' && ['trash', 'tweaks', 'startup'].includes(name)) ||
-          (action === 'info' && name === 'trash') || (action === 'areas' && name === 'map') || name === 'progress' || name === 'report' || name === 'version';
+          (action === 'info' && name === 'trash') || (action === 'areas' && name === 'map') || name === 'progress' || name === 'report' || (name === 'version' && action !== 'install');
         // Maintenance runs in the background and keeps its own turn.
         if (reading || ['tools', 'updates', 'programs'].includes(name)) await work();
         else await exclusive(response, work);

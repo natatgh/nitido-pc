@@ -4,6 +4,20 @@
  */
 export const notes = Object.freeze([
   {
+    version: '0.5.0-beta.9',
+    date: '2026-12-06',
+    after: [{ title: 'Ative uma vez em Ferramentas', text: 'Ligue “Baixar e instalar atualizações automaticamente” para receber as próximas versões sem abrir o navegador. Quem só autorizou procurar versões continua escolhendo quando instalar.' }],
+    sections: [{
+      title: 'Novidades',
+      items: [
+        { title: 'Atualização automática', text: 'O app instalado pode baixar a versão nova do GitHub, conferir o SHA-256, instalar e reabrir sozinho, mantendo o histórico.' },
+        { title: 'Atualizar agora', text: 'Em Ferramentas, instale a versão encontrada com um clique. A versão sem instalar continua usando a página de download.' },
+        { title: 'Espera pelas tarefas', text: 'A atualização automática aguarda a análise, limpeza ou manutenção em andamento terminar antes de reiniciar.' },
+        { title: 'Conferência e recuperação', text: 'O pacote é conferido antes do download ser executado. Uma cópia da instalação anterior é guardada para recuperação se o instalador falhar.' },
+      ],
+    }],
+  },
+  {
     version: '0.5.0-beta.8',
     date: '2026-12-06',
     after: [],

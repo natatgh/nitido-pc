@@ -1,6 +1,6 @@
 # Nítido PC
 
-Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.8 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo todos os discos em uma análise), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
+Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.9 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo todos os discos em uma análise), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
 
 ## Baixar
 
@@ -37,7 +37,7 @@ A partir do repositório, com Windows e Node.js 22 ou superior, sem administrado
 - **Lixeira:** o que o app enviou, agrupado por limpeza, com restauração de um arquivo ou do grupo inteiro no local original. Nada é sobrescrito. Também dá para apagar em definitivo o que o app enviou, ou esvaziar a Lixeira inteira do Windows, sempre segurando o botão. O histórico fica em `%LOCALAPPDATA%\NitidoPC\historico.json`.
 - **Ao ligar:** programas das chaves Run e das pastas Inicializar. Os itens do seu usuário podem ser desligados e religados, na mesma chave usada pelo Gerenciador de Tarefas; os de todos os usuários pedem a confirmação de administrador do Windows na hora. Tarefas agendadas e serviços não entram.
 - **Ajustes:** preferências do usuário atual (aceleração do mouse, repetição de teclas, transparência e animações), uma por vez. O valor anterior é guardado em `%LOCALAPPDATA%\NitidoPC\ajustes.json` antes da mudança, e **Desfazer** devolve esse valor sem passar por cima do que foi alterado fora do app.
-- **Versões:** o app avisa quando há versão nova (se você aceitar) e, depois de atualizar, mostra o que mudou. As notas vão dentro do app (`src/notes.js`).
+- **Versões:** o app avisa quando há versão nova (se você aceitar) e, depois de atualizar, mostra o que mudou. Na cópia instalada, **Baixar e instalar atualizações automaticamente**, em Ferramentas, permite baixar do GitHub, conferir o SHA-256, aguardar as tarefas em andamento, instalar e reabrir o app, preservando o histórico. A permissão de procurar versões continua separada da de instalar. A versão sem instalar usa download manual. As notas vão dentro do app (`src/notes.js`).
 - **Ferramentas:** limpar o cache de DNS e, com a confirmação de administrador do Windows a cada vez, verificar e reparar arquivos (DISM e SFC) e otimizar o disco do Windows. Rodam em segundo plano, uma por vez.
 - **Relatório:** marca o antes de um atendimento e gera um arquivo HTML com o disco livre antes e agora, o que foi enviado à Lixeira por área, restaurado ou apagado. Sem nomes de arquivos e sem medir desempenho. Pensado para quem cuida do computador de outras pessoas.
 
@@ -49,7 +49,7 @@ A partir do repositório, com Windows e Node.js 22 ou superior, sem administrado
 
 ## Privacidade e limites
 
-O processo escuta apenas no endereço de loopback e não tem telemetria nem servidor próprio. A internet só é usada quando você pede em **Atualizar** (o `winget` do Windows consulta as fontes dele e baixa os instaladores), quando procura uma versão nova do Nítido PC, ou pelo que um desinstalador ou o reparo do Windows fizerem por conta própria. A busca de versão nova consulta a API do GitHub, que vê o seu endereço de internet, como em qualquer site; nada sobre os seus arquivos é enviado. Ela só acontece pelo botão em **Ferramentas** ou ao abrir, se você aceitar a pergunta da tela **Início**. Nada é baixado nem instalado sozinho. As varreduras têm limite de tempo e de itens e avisam quando são parciais. O JSON exportado inclui nomes e caminhos relativos dos maiores arquivos; confira antes de compartilhar. Use uma janela do app por vez. O histórico guarda até 10 mil itens; os mais antigos saem dele, mas continuam na Lixeira do Windows.
+O processo escuta apenas no endereço de loopback e não tem telemetria nem servidor próprio. A internet só é usada quando você pede em **Atualizar** (o `winget` do Windows consulta as fontes dele e baixa os instaladores), quando procura uma versão nova do Nítido PC, ou pelo que um desinstalador ou o reparo do Windows fizerem por conta própria. A busca de versão nova consulta a API do GitHub, que vê o seu endereço de internet, como em qualquer site; nada sobre os seus arquivos é enviado. Ela só acontece pelo botão em **Ferramentas** ou ao abrir, se você aceitar a pergunta da tela **Início**. O download e a instalação automática de novas versões só acontecem se você ativar essa opção em Ferramentas; o pacote vem do GitHub e seu SHA-256 é conferido antes de executar. As varreduras têm limite de tempo e de itens e avisam quando são parciais. O JSON exportado inclui nomes e caminhos relativos dos maiores arquivos; confira antes de compartilhar. Use uma janela do app por vez. O histórico guarda até 10 mil itens; os mais antigos saem dele, mas continuam na Lixeira do Windows.
 
 ## Desenvolver
 
@@ -71,6 +71,8 @@ node scripts/instalacao.mjs --setup dist/NitidoPC-Setup-<versão>-x64.exe --zip 
 ```
 
 Para conferir a atualização entre versões, acrescente `--previous-setup <instalador-anterior.exe>`. O teste instala a versão anterior em pasta isolada, cria um histórico com arquivos de teste e confere se ele e as notas da atualização são preservados ao instalar a nova.
+
+Acrescente também `--self-update` para executar o atualizador automático real, com processo separado, download simulado a partir do pacote local, instalação silenciosa e reabertura. Este modo só aceita destino isolado.
 
 Em máquina limpa, com a Área Restrita do Windows ativada: `npm.cmd run sandbox` e abra `dist/sandbox/nitido-teste.wsb`. Para assinar, com um certificado de código instalado no usuário: `npm.cmd run build:beta -- --assinar <impressão digital> --carimbo <URL>`.
 

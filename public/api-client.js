@@ -55,6 +55,6 @@ export async function request(path, body) {
   };
   const response = await fetch(path, options);
   const payload = await response.json();
-  if (!response.ok) throw new Error(payload.error);
+  if (!response.ok) throw Object.assign(new Error(payload.error), { status: response.status });
   return payload;
 }
