@@ -97,16 +97,21 @@ function decorate() {
 
 decorate();
 setupWindow();
-function offer(options) {
-  document.querySelectorAll('[data-areas]').forEach((select) => {
+function offer(options, selects = '[data-areas]') {
+  document.querySelectorAll(selects).forEach((select) => {
     select.append(...options.map(([value, textContent]) => element('option', { value, textContent })));
   });
 }
+function offerDrives({ drives }) {
+  if (!drives.length) return;
+  // Where one result can cover everything: the map and the large files.
+  offer([['all', 'Todos os discos · seu perfil e ' + drives.map((drive) => drive.letter + ':').join(' ')]], '[data-all]');
+  offer(drives.map((drive) => [drive.id,
+    'Disco ' + drive.letter + ': · ' + bytes(drive.free) + ' livres' + (drive.removable ? ' · removível, sem Lixeira' : '')]));
+}
 offer(areas);
 // Other drives are only offered while they are plugged in.
-request('/api/map/areas', {}).then(({ drives }) => offer(drives.map((drive) => [drive.id,
-  'Disco ' + drive.letter + ': · ' + bytes(drive.free) + ' livres' + (drive.removable ? ' · removível, sem Lixeira' : '')])))
-  .catch(() => {});
+request('/api/map/areas', {}).then(offerDrives).catch(() => {});
 byId('export').addEventListener('click', exportScan);
 scanButtons.forEach((button) => button.addEventListener('click', () => scan(button.dataset.area)));
 setupHome();

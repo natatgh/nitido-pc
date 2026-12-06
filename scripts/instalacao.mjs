@@ -11,11 +11,13 @@ import { createServer } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as wait } from 'node:timers/promises';
+import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 
 const { values } = parseArgs({
   options: {
     setup: { type: 'string' }, zip: { type: 'string' }, relatorio: { type: 'string' },
+    'previous-setup': { type: 'string' },
     'maquina-descartavel': { type: 'boolean', default: false },
   },
 });
@@ -165,13 +167,13 @@ async function open(env = profileEnvironment) {
   return { child, node, port, page };
 }
 
-async function install(label) {
-  const result = await run(resolve(values.setup), ['/silencioso']);
+async function install(label, setup = values.setup) {
+  const result = await run(resolve(setup), ['/silencioso']);
   check(label, result.code === 0 && existsSync(program), 'código ' + result.code + (result.output ? ' · ' + result.output.trim() : ''));
 }
 
 async function installAndInspect() {
-  await install('instala com um único arquivo, sem janela');
+  await install('instala com um único arquivo, sem janela', values['previous-setup'] || values.setup);
   check('o Node.js e a licença vão junto', existsSync(join(target, 'runtime', 'node.exe')) && existsSync(join(target, 'runtime', 'LICENSE-Node.txt')) && existsSync(join(target, 'LICENSE.txt')));
   const opens = powershell("(New-Object -ComObject WScript.Shell).CreateShortcut('" + shortcut + "').TargetPath");
   check('o atalho abre o programa instalado', existsSync(shortcut) && opens.toLowerCase().endsWith('nitidopc.exe'), opens);
@@ -180,6 +182,9 @@ async function installAndInspect() {
 }
 
 async function openAndUpdate() {
+  const before = JSON.parse(await readFile(join(target, 'app', 'package.json'), 'utf8')).version;
+  const historyPath = join(profile, 'AppData', 'Local', 'NitidoPC', 'historico.json');
+  const history = values['previous-setup'] ? await readFile(historyPath, 'utf8') : null;
   const first = await open();
   check('abre sem console e serve o painel', first.page.includes('Nítido PC'), 'porta ' + first.port);
   await inspectWindow(first.port);
@@ -190,6 +195,16 @@ async function openAndUpdate() {
   await install('atualiza por cima com o app aberto');
   check('a atualização fechou o app e o painel', await until(() => !alive(first.child.pid) && !alive(first.node)));
   check('a atualização não deixa arquivos antigos', !existsSync(join(target, 'app', 'sobra-antiga.js')));
+  if (values['previous-setup']) {
+    const after = JSON.parse(await readFile(join(target, 'app', 'package.json'), 'utf8')).version;
+    const previous = JSON.parse(await readFile(join(target, 'app', 'anterior.json'), 'utf8')).version;
+    check('substitui a versão anterior e guarda qual era', after !== before && previous === before, before + ' → ' + after);
+    check('a atualização preserva o histórico da Lixeira', await readFile(historyPath, 'utf8') === history);
+    const { createReleases } = await import(pathToFileURL(join(target, 'app', 'src', 'releases.js')));
+    const releases = createReleases({ store: { load: async () => ({}), save: async () => {} } });
+    const { news } = await releases.read();
+    check('as notas da versão nova estão disponíveis depois da atualização', news?.from === before && news.entries[0]?.version === after);
+  }
 
   const third = await open();
   third.child.kill();
@@ -296,6 +311,7 @@ try {
   if (real && existsSync(target)) throw new Error('Já há uma instalação neste usuário. Use uma máquina limpa.');
   await installAndInspect();
   if (!existsSync(program)) throw new Error('Sem instalação não há o que testar.');
+  if (values['previous-setup']) await mainFlow();
   await openAndUpdate();
   await withoutComponent();
   await mainFlow();

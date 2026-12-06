@@ -27,25 +27,35 @@ async function moveBatch(batch, { root, batchId, key, label, bin, trash }) {
   return { outcomes, saved: await trash.tryRecord(records) };
 }
 
+/** Splits each group into turns; every turn belongs to one folder and its rule. */
+const turnsOf = (groups) => groups.flatMap(({ checked, target }) => Array.from(
+  { length: Math.ceil(checked.length / batchSize) },
+  (_, turn) => ({ target, batch: checked.slice(turn * batchSize, (turn + 1) * batchSize) }),
+));
+
 /**
- * Sends files already checked to the Recycle Bin, in turns, and records them as one cleanup.
- * Each check is { file, reason, keeper }: a reason means the file stays where it is.
+ * Sends files already checked to the Recycle Bin, in turns, and records them as one cleanup, even
+ * when they come from more than one folder. Each group is { checked, target }; each check is
+ * { file, reason, keeper }, where a reason means the file stays where it is.
  */
-export async function sendChecked(checked, target) {
+export async function sendGroups(groups) {
   const batchId = randomUUID();
+  const total = groups.reduce((sum, group) => sum + group.checked.length, 0);
   const moved = [];
   const skipped = [];
   let historySaved = true;
-  note('work', 'conferindo ' + count(checked.length) + ' antes de mover');
-  for (let start = 0; start < checked.length; start += batchSize) {
-    const { outcomes, saved } = await moveBatch(checked.slice(start, start + batchSize), { batchId, ...target });
+  note('work', 'conferindo ' + count(total) + ' antes de mover');
+  for (const { batch, target } of turnsOf(groups)) {
+    const { outcomes, saved } = await moveBatch(batch, { batchId, ...target });
     historySaved = historySaved && saved;
     for (const { file, reason } of outcomes) {
-      const summary = { id: file.id, name: file.relative, bytes: file.bytes };
+      const summary = { id: file.id, name: target.nameOf?.(file) ?? file.relative, bytes: file.bytes };
       if (reason) skipped.push({ ...summary, reason: skipReasons[reason] || skipReasons.failed });
       else moved.push(summary);
     }
-    note('work', 'enviados à Lixeira: ' + moved.length + ' de ' + checked.length + (skipped.length ? ' · ficaram no lugar: ' + skipped.length : ''));
+    note('work', 'enviados à Lixeira: ' + moved.length + ' de ' + total + (skipped.length ? ' · ficaram no lugar: ' + skipped.length : ''));
   }
-  return { moved, movedBytes: moved.reduce((total, item) => total + item.bytes, 0), skipped, historySaved };
+  return { moved, movedBytes: moved.reduce((sum, item) => sum + item.bytes, 0), skipped, historySaved };
 }
+
+export const sendChecked = (checked, target) => sendGroups([{ checked, target }]);

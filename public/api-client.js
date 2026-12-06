@@ -24,6 +24,12 @@ export function bytes(value) {
 
 export const files = (count) => ptNumber.format(count) + (count === 1 ? ' arquivo' : ' arquivos');
 
+const partStates = { partial: 'lido em parte', unavailable: 'não abriu', unread: 'não foi lido' };
+
+/** With several disks measured together, names those that are not all there. */
+export const missingParts = (parts = []) => parts.filter((part) => part.state !== 'complete')
+  .map((part) => part.label + ' ' + partStates[part.state]).join(', ');
+
 /** Lights the dot of a screen in the menu when there is something there. */
 export function badge(view, on) {
   document.querySelector('nav a[href="#' + view + '"]')?.classList.toggle('has', on);

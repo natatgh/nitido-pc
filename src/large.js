@@ -1,8 +1,8 @@
 import { personalFile } from './duplicates.js';
-import { revalidate } from './eligibility.js';
+import { resolveRoot, revalidate, samePath } from './eligibility.js';
 import { RequestError } from './errors.js';
 import { count, note, totals } from './progress.js';
-import { sendChecked } from './send.js';
+import { sendGroups } from './send.js';
 
 const listed = 200;
 const day = 24 * 60 * 60 * 1000;
@@ -34,16 +34,45 @@ export function findLarge(tree, { minimumBytes, minimumAgeDays, smallest, now })
   };
 }
 
-/** Sends chosen files to the Recycle Bin, skipping any that changed since the search. */
-export async function removeFiles({ files, itemIds, rule, ...target }) {
+/** The chosen files, only if every id came from the search and none repeats. */
+function selection(files, itemIds) {
   const known = new Map(files.map((file) => [file.id, file]));
   const valid = Array.isArray(itemIds) && itemIds.length > 0 &&
     new Set(itemIds).size === itemIds.length && itemIds.every((id) => known.has(id));
   if (!valid) throw new RequestError('A seleção não corresponde à busca.');
+  return itemIds.map((id) => known.get(id));
+}
+
+/** Checks one source's chosen files against its own folder, which may be gone by now. */
+async function checkSource({ files, rule, plannedRoot, target }) {
+  const root = await resolveRoot(rule);
+  const present = Boolean(root) && samePath(root, plannedRoot);
   const checked = [];
-  for (const id of itemIds) {
-    const file = known.get(id);
+  for (const file of files) {
+    checked.push({ file, reason: present ? await revalidate(rule, plannedRoot, file, Date.now(), () => true) : 'unavailable' });
+  }
+  return { checked, target: { ...target, root: plannedRoot } };
+}
+
+/** Sends chosen files to the Recycle Bin, skipping any that changed since the search. */
+export async function removeFiles({ files, itemIds, rule, ...target }) {
+  const checked = [];
+  for (const file of selection(files, itemIds)) {
     checked.push({ file, reason: await revalidate(rule, target.root, file, Date.now(), () => true) });
   }
-  return sendChecked(checked, target);
+  return sendGroups([{ checked, target }]);
+}
+
+/**
+ * The same for files from several folders, as one cleanup. Each source is
+ * { files, rule, plannedRoot, target }, and each file is checked against its own source.
+ */
+export async function removeAcross({ sources, itemIds }) {
+  const chosen = new Set(selection(sources.flatMap((source) => source.files), itemIds));
+  const groups = [];
+  for (const source of sources) {
+    const files = source.files.filter((file) => chosen.has(file));
+    if (files.length) groups.push(await checkSource({ ...source, files }));
+  }
+  return sendGroups(groups);
 }

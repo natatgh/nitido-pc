@@ -19,6 +19,7 @@ export const skipReasons = Object.freeze({
   outside: 'Caminho fora da área permitida.',
   'no-recycle': 'O Windows não pôde garantir o envio à Lixeira.',
   'bin-full': 'Não cabe no limite da Lixeira. Esvazie-a ou aumente o limite.',
+  unavailable: 'O disco ou a pasta não está mais disponível.',
   'no-twin': 'Não foi possível confirmar outra cópia idêntica que continue no lugar.',
   unknown: 'Resultado não confirmado. Confira a pasta e a Lixeira.',
   vanished: 'Saiu da pasta sem confirmação da Lixeira. Confira a Lixeira.',

@@ -1,6 +1,6 @@
 # Nítido PC
 
-Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.6 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo outros discos), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
+Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.7 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo todos os discos em uma análise), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
 
 ## Baixar
 
@@ -28,7 +28,7 @@ A partir do repositório, com Windows e Node.js 22 ou superior, sem administrado
 - **Atualizar:** programas com versão nova segundo o `winget upgrade`, atualizados pelo app, um por vez, depois da confirmação (que vale como aceite dos termos de cada programa). O que o winget não conhece, ou cuja linha vem cortada, não aparece.
 - **Desinstalar:** os programas da lista do Windows, do maior para o menor. O app abre o desinstalador registrado por cada um (MSI sempre com `msiexec /X`), espera terminar e confere se saiu da lista. Desinstalar não passa pela Lixeira. Apps da Microsoft Store e entradas sem um programa local não são removidos por aqui.
 - **Restos:** pastas de primeiro nível em `AppData\Local` e `AppData\Roaming` cujo nome não bate com nenhum programa instalado (registro e pastas de programas) e sem nenhuma mudança pelo tempo escolhido (de 1 mês a 1 ano; 2 meses de início). É uma heurística, por isso nada vem marcado, pastas do Windows, de chaves, senhas e carteiras ficam de fora (assim como qualquer pasta com jogo salvo, chave ou credencial dentro), e os arquivos escolhidos vão para a Lixeira com restauração. Pasta que mudou depois da busca fica inteira; pastas vazias permanecem.
-- **Outros discos:** além das pastas do perfil, Mapa, Cópias e Grandes listam os outros discos conectados. Em disco inteiro, Cópias e Grandes deixam de fora pastas de programas e jogos (as que têm `.exe` ou `.dll`, e tudo abaixo delas). Em disco removível o Windows não usa Lixeira, então os arquivos ficam no lugar. A medição de um disco para em 90 segundos e avisa quando ficou parcial.
+- **Outros discos:** além das pastas do perfil, Mapa, Cópias e Grandes listam os outros discos conectados. Mapa e Grandes também têm **Todos os discos**: um resultado só com o seu perfil e os outros discos, medidos um por vez em até quatro minutos, que avisa qual ficou incompleto. No disco do Windows entra só o perfil. Em disco inteiro, Cópias e Grandes deixam de fora pastas de programas e jogos (as que têm `.exe` ou `.dll`, e tudo abaixo delas). Em disco removível o Windows não usa Lixeira, então os arquivos ficam no lugar. A medição de um disco para em 90 segundos e avisa quando ficou parcial.
 - **Ícones:** Atualizar e Desinstalar mostram o ícone que o Windows usa para cada programa, lido de arquivos locais. Em Atualizar o programa é casado pelo nome; para apps da Microsoft Store o logotipo vem do próprio pacote. Quando não dá para ter certeza, aparece um desenho padrão.
 - **Tamanho da janela:** em telas largas o conteúdo usa toda a largura e a altura: os painéis da Início crescem com a janela e as listas ocupam o espaço que sobra, com rolagem própria.
 - **Visual:** barras de rolagem, listas suspensas, campo de busca e seções expansíveis seguem o estilo do console. A lista suspensa aberta só é desenhada pelo app em Chrome e Edge recentes; em outros navegadores aparece a do sistema.
@@ -69,6 +69,8 @@ Testar a instalação em pasta, atalho e registro isolados:
 ```powershell
 node scripts/instalacao.mjs --setup dist/NitidoPC-Setup-<versão>-x64.exe --zip dist/NitidoPC-<versão>-win-x64.zip
 ```
+
+Para conferir a atualização entre versões, acrescente `--previous-setup <instalador-anterior.exe>`. O teste instala a versão anterior em pasta isolada, cria um histórico com arquivos de teste e confere se ele e as notas da atualização são preservados ao instalar a nova.
 
 Em máquina limpa, com a Área Restrita do Windows ativada: `npm.cmd run sandbox` e abra `dist/sandbox/nitido-teste.wsb`. Para assinar, com um certificado de código instalado no usuário: `npm.cmd run build:beta -- --assinar <impressão digital> --carimbo <URL>`.
 

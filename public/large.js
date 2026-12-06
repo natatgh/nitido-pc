@@ -1,4 +1,5 @@
-import { byId, bytes, element, files, request, status, text } from './api-client.js';
+import { byId, bytes, element, files, missingParts, request, status, text } from './api-client.js';
+import { measuring } from './diskmap.js';
 import { blocks } from './pixel.js';
 import { withTerminal } from './terminal.js';
 
@@ -48,7 +49,8 @@ function fileRow(file) {
   const date = new Date(file.since).toLocaleDateString('pt-BR');
   return element('li', {}, element('label', {}, box, element('div', {},
     element('span', { className: 'file-name', textContent: file.path }),
-    element('span', { className: 'file-meta', textContent: bytes(file.bytes) + ' · sem alterações desde ' + date }))), show);
+    element('span', { className: 'file-meta', textContent: bytes(file.bytes) + ' · sem alterações desde ' + date +
+      (file.removable ? ' · disco removível, sem Lixeira: fica no lugar' : '') }))), show);
 }
 
 async function run(message, task) {
@@ -88,11 +90,13 @@ async function filter() {
   byId('big-items').hidden = found.length === 0;
   byId('big-selection').hidden = found.length === 0;
   byId('big-result').hidden = false;
-  if (scan.cancelled) return 'Busca cancelada: o resultado é parcial e mostra só o que foi medido até ali.';
-  return result.partial ? 'Busca parcial: houve itens inacessíveis ou o limite foi atingido.' : 'Busca concluída. Nada foi marcado.';
+  const missing = missingParts(result.parts);
+  const named = missing ? ' ' + missing + '.' : '';
+  if (scan.cancelled) return 'Busca cancelada: o resultado é parcial e mostra só o que foi medido até ali.' + named;
+  return result.partial ? 'Busca parcial: houve itens inacessíveis ou o limite foi atingido.' + named : 'Busca concluída. Nada foi marcado.';
 }
 
-const search = () => run('Medindo pastas. Até meio minuto, ou um minuto e meio em um disco inteiro…', async () => {
+const search = () => run(measuring(byId('big-root').value), async () => {
   scan = null;
   clear();
   byId('big-outcome').hidden = true;

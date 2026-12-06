@@ -4,6 +4,19 @@
  */
 export const notes = Object.freeze([
   {
+    version: '0.5.0-beta.7',
+    date: '2026-12-06',
+    after: [],
+    sections: [{
+      title: 'Novidades',
+      items: [
+        { title: 'Todos os discos', text: 'Mapa e Grandes agora reúnem seu perfil e os outros discos conectados em uma análise só. No disco do Windows entra apenas o perfil.' },
+        { title: 'Resultado parcial por disco', text: 'A análise mede um disco por vez, com limite de quatro minutos, e informa quais áreas ficaram incompletas ou indisponíveis.' },
+        { title: 'Arquivos de vários discos', text: 'Grandes mostra o caminho completo e permite reunir arquivos de discos diferentes em uma limpeza, conferindo cada um antes de enviar à Lixeira. Em discos removíveis, os arquivos ficam no lugar.' },
+      ],
+    }],
+  },
+  {
     version: '0.5.0-beta.6',
     date: '2026-12-04',
     after: [{

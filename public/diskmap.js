@@ -1,4 +1,4 @@
-import { byId, bytes, element, files, request, status, text } from './api-client.js';
+import { byId, bytes, element, files, missingParts, request, status, text } from './api-client.js';
 import { pixelText, ring } from './pixel.js';
 import { withTerminal } from './terminal.js';
 
@@ -84,11 +84,16 @@ function present(next) {
   drawRing();
 }
 
-const scan = () => work('Medindo pastas. Até meio minuto, ou um minuto e meio em um disco inteiro…', async () => {
+/** How long to expect, by what was chosen. */
+export const measuring = (rootId) => (rootId === 'all' ? 'Medindo um disco por vez. Até quatro minutos no total…' :
+  'Medindo pastas. Até meio minuto, ou um minuto e meio em um disco inteiro…');
+
+const scan = () => work(measuring(byId('map-root').value), async () => {
   byId('map-result').hidden = true;
   present(await withTerminal('map-status', 'MAPEANDO', () => request('/api/map/scan', { rootId: byId('map-root').value }), 'work', true));
   let message = view.partial ? 'Mapa parcial: houve itens inacessíveis ou o limite foi atingido.' : 'Mapa concluído.';
   if (view.cancelled) message = 'Mapa cancelado: o resultado é parcial e mostra só o que foi medido até ali.';
+  if (missingParts(view.parts)) message += ' ' + missingParts(view.parts) + '.';
   if (view.links) message += ' Links ignorados: ' + view.links + '.';
   return message;
 });
