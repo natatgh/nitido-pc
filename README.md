@@ -1,6 +1,6 @@
 # Nítido PC
 
-Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.7 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo todos os discos em uma análise), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
+Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.8 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo todos os discos em uma análise), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
 
 ## Baixar
 

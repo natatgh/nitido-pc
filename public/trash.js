@@ -81,11 +81,16 @@ export async function loadTrash(message, isError = false) {
   status('trash-status', message || 'Lendo o histórico…', isError);
   try {
     const { items } = await request('/api/trash/list', {});
-    byId('trash-items').replaceChildren(...batches(items).map(group));
     const present = items.filter((item) => item.available);
+    const past = items.filter((item) => !item.available);
+    byId('trash-items').replaceChildren(...batches(present).map(group));
+    byId('trash-empty').hidden = present.length > 0;
+    byId('trash-history').hidden = past.length === 0;
+    text('trash-history-title', 'Histórico fora da Lixeira · ' + files(past.length));
+    byId('trash-history-items').replaceChildren(...batches(past).map(group));
     text('trash-total', bytes(present.reduce((total, item) => total + item.bytes, 0)));
     text('trash-count', files(present.length));
-    badge('lixeira', items.length > 0);
+    badge('lixeira', present.length > 0);
     byId('trash-purge').disabled = !present.length;
     measure();
     status('trash-status', message || (items.length ? '' : 'Nada foi enviado à Lixeira pelo Nítido PC.'), isError);
@@ -98,7 +103,7 @@ async function measure() {
   byId('bin-empty').disabled = true;
   try {
     const total = await request('/api/trash/info', {});
-    text('bin-total', total.items ? bytes(total.bytes) + ' em ' + total.items + (total.items === 1 ? ' item.' : ' itens.') : 'Vazia.');
+    text('bin-total', total.items ? bytes(total.bytes) + ' em ' + total.items + (total.items === 1 ? ' item.' : ' itens.') : 'Vazia. Não há arquivos para apagar.');
     byId('bin-empty').disabled = !total.items;
   } catch (error) {
     text('bin-total', error.message || 'Não foi possível medir.');

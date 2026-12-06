@@ -91,7 +91,7 @@ async function refresh() {
 export async function loadTrophies() {
   try {
     const { items } = await request('/api/trash/list', {});
-    badge('lixeira', items.length > 0);
+    badge('lixeira', items.some((item) => item.available));
     const score = { files: items.length, bytes: items.reduce((total, item) => total + item.bytes, 0) };
     text('trophy-score', score.files ? files(score.files) + ' no histórico da Lixeira · ' + bytes(score.bytes) :
       'Nada na Lixeira pelo Nítido PC ainda.');

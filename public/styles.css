@@ -222,6 +222,8 @@ summary:hover::before { border-color: var(--accent); }
 .file-list { list-style: none; margin: 8px 0 0; padding: 0; max-height: 320px; overflow: auto; }
 .file-list.tall { max-height: 62vh; padding: 6px 18px; margin: 0; }
 .file-list.tall:empty { display: none; }
+#trash-content .file-list { max-height: none; overflow: visible; }
+#lixeira .channel > #trash-content { padding: 18px; }
 .file-list li { border-top: 2px dotted var(--line); padding: 9px 2px; }
 .file-list li:first-child { border-top: 0; }
 .file-list label, .outcome li { display: flex; align-items: center; gap: 10px; }

@@ -333,7 +333,16 @@
         </div>
         <p id="trash-status" class="status" role="status"></p>
         <div class="channel">
-          <ul id="trash-items" class="file-list outcome tall panel channel-list"></ul>
+          <div id="trash-content" class="panel channel-list">
+            <p class="eyebrow">Ainda na Lixeira</p>
+            <p id="trash-empty" class="file-meta" hidden>Nenhum arquivo enviado pelo Nítido PC continua na Lixeira.</p>
+            <ul id="trash-items" class="file-list outcome"></ul>
+            <details id="trash-history" hidden>
+              <summary id="trash-history-title">Histórico fora da Lixeira</summary>
+              <p class="file-meta">Estes arquivos já saíram da Lixeira. Os registros ficam aqui para consulta; não há nada deles para esvaziar ou restaurar.</p>
+              <ul id="trash-history-items" class="file-list outcome"></ul>
+            </details>
+          </div>
           <aside class="panel dock">
             <p class="eyebrow">Na Lixeira pelo Nítido PC</p>
             <p class="total"><strong id="trash-total">—</strong> <span id="trash-count"></span></p>

@@ -4,6 +4,17 @@
  */
 export const notes = Object.freeze([
   {
+    version: '0.5.0-beta.8',
+    date: '2026-12-06',
+    after: [],
+    sections: [{
+      title: 'Correções',
+      items: [
+        { title: 'Lixeira e histórico', text: 'A lista principal mostra apenas os arquivos que continuam na Lixeira. Os registros antigos ficam em um histórico recolhido, e o menu só acende quando há arquivos presentes. Quando está vazia, a tela explica por que não há nada para esvaziar.' },
+      ],
+    }],
+  },
+  {
     version: '0.5.0-beta.7',
     date: '2026-12-06',
     after: [],
