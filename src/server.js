@@ -189,6 +189,7 @@ export function localServer({
     }
   });
 
+  server.once('close', () => overview.close?.());
   server.panelUrl = () => 'http://127.0.0.1:' + server.address().port + '/#chave=' + token;
   /** Stops the running analysis, takes no new connection and resolves once every change is done. */
   server.shutdown = async () => {

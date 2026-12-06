@@ -2,7 +2,7 @@ import { badge, byId, bytes, element, files, request, status, text } from './api
 import { analyze, askToClean } from './cleanup.js';
 import { blocks, icons, mascot, pixelText, sprite } from './pixel.js';
 
-const ptTime = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'short' });
+const ptTime = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' });
 const diskBlocks = 48;
 const meterBlocks = 12;
 const megabyte = 1024 ** 2;
@@ -16,6 +16,14 @@ const trophies = [
 let volume = null;
 let reviewable = null;
 let showAfter = false;
+let refreshTimer = null;
+let refreshing = null;
+const homeVisible = () => !document.hidden && !byId('inicio').hidden;
+
+function followMetrics() {
+  clearTimeout(refreshTimer);
+  if (homeVisible()) refresh();
+}
 
 function say(mood, line) {
   byId('buddy').replaceChildren(sprite(mascot(mood), 'mascot ' + mood));
@@ -65,26 +73,34 @@ function meter(id, percent) {
   pixelText(byId(id + '-value'), known ? percent + '%' : '—');
 }
 
-async function refresh() {
-  byId('refresh').disabled = true;
-  status('diagnostics-status', 'Lendo o diagnóstico…');
-  try {
-    const system = await request('/api/diagnostics');
-    volume = system.volume;
-    const known = volume?.totalBytes > 0;
-    meter('cpu', system.cpuPercent);
-    meter('memory', Math.round((1 - system.memoryFreeBytes / system.memoryTotalBytes) * 100));
-    meter('disk', known ? Math.round((1 - volume.freeBytes / volume.totalBytes) * 100) : null);
-    text('system-detail', system.platform + ' · ' + system.threads + ' processadores lógicos · ' +
-      bytes(system.memoryFreeBytes) + ' de memória disponíveis');
-    text('disk-detail', known ? bytes(volume.freeBytes) + ' livres de ' + bytes(volume.totalBytes) : 'Indisponível');
-    drawDisk();
-    status('diagnostics-status', 'Atualizado às ' + ptTime.format(new Date(system.collectedAt)) + '.');
-  } catch (error) {
-    status('diagnostics-status', error.message || 'Diagnóstico indisponível.', true);
-  } finally {
-    byId('refresh').disabled = false;
-  }
+function refresh(manual = false) {
+  if (refreshing) return refreshing;
+  clearTimeout(refreshTimer);
+  refreshing = (async () => {
+    byId('refresh').disabled = true;
+    if (manual || !volume) status('diagnostics-status', 'Lendo o diagnóstico…');
+    try {
+      const system = await request('/api/diagnostics');
+      volume = system.volume;
+      const known = volume?.totalBytes > 0;
+      meter('cpu', system.cpuPercent);
+      meter('memory', Math.round((1 - system.memoryFreeBytes / system.memoryTotalBytes) * 100));
+      meter('disk', system.diskActivityPercent);
+      text('system-detail', system.platform + ' · ' + system.threads + ' processadores lógicos · ' +
+        bytes(system.memoryFreeBytes) + ' de memória disponíveis');
+      text('disk-detail', known ? bytes(volume.freeBytes) + ' livres de ' + bytes(volume.totalBytes) : 'Indisponível');
+      drawDisk();
+      status('diagnostics-status', 'Ao vivo · ' + ptTime.format(new Date(system.collectedAt)) + '.');
+    } catch (error) {
+      ['cpu', 'memory', 'disk'].forEach((id) => meter(id, null));
+      status('diagnostics-status', error.message || 'Diagnóstico indisponível.', true);
+    } finally {
+      byId('refresh').disabled = false;
+      refreshing = null;
+      if (homeVisible()) refreshTimer = setTimeout(refresh, 2000);
+    }
+  })();
+  return refreshing;
 }
 
 /** Trophies come only from the real history of what this app sent to the Recycle Bin. */
@@ -171,7 +187,11 @@ function forget() {
 
 export function setupHome() {
   document.addEventListener('nitido:limpeza', forget);
-  byId('refresh').addEventListener('click', refresh);
+  byId('refresh').addEventListener('click', () => refresh(true));
+  document.addEventListener('visibilitychange', followMetrics);
+  document.addEventListener('nitido:tela', followMetrics);
+  window.addEventListener('pagehide', () => clearTimeout(refreshTimer));
+  window.addEventListener('pageshow', followMetrics);
   byId('smart-scan').addEventListener('click', smartScan);
   byId('home-clean').addEventListener('click', askToClean);
   document.addEventListener('nitido:selecao', showSelection);

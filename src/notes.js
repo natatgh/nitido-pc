@@ -4,6 +4,20 @@
  */
 export const notes = Object.freeze([
   {
+    version: '0.5.0-beta.10',
+    date: '2026-12-06',
+    after: [],
+    sections: [{
+      title: 'Correções e melhorias',
+      items: [
+        { title: 'Medidores ao vivo', text: 'CPU, memória e atividade dos discos são atualizadas continuamente na tela Início. A leitura pausa quando a tela fica oculta e retoma ao voltar.' },
+        { title: 'Atividade e espaço são diferentes', text: 'O medidor Disco agora mostra o tempo ativo do disco físico mais ocupado. A barra ao lado continua mostrando o espaço ocupado e livre.' },
+        { title: 'Outros discos à vista', text: 'A tela Início mostra os outros discos conectados e atalhos para Mapa e Grandes. As duas telas já abrem com Todos os discos selecionado; você também pode escolher uma unidade no campo Área.' },
+        { title: 'Atualizar a lista de discos', text: 'Use Procurar discos de novo depois de conectar uma unidade. Se não for possível listar os discos, a tela mostra o problema e permite tentar novamente.' },
+      ],
+    }],
+  },
+  {
     version: '0.5.0-beta.9',
     date: '2026-12-06',
     after: [{ title: 'Ative uma vez em Ferramentas', text: 'Ligue “Baixar e instalar atualizações automaticamente” para receber as próximas versões sem abrir o navegador. Quem só autorizou procurar versões continua escolhendo quando instalar.' }],

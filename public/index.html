@@ -77,11 +77,17 @@
             <svg id="disk-blocks" class="strip tall-strip" role="img"></svg>
             <p class="legend"><span class="k-used">Ocupado</span><span class="k-junk">Para revisar</span><span class="k-free">Livre</span></p>
             <p id="disk-forecast" class="file-meta">A projeção aparece depois da varredura.</p>
+            <p id="drives-detail" class="file-meta">Procurando outros discos conectados…</p>
+            <div class="controls">
+              <a class="button secondary" href="#mapa" data-map-root="all">Mapa de todos os discos</a>
+              <a class="button secondary" href="#grandes" data-big-root="all">Grandes em todos os discos</a>
+              <button id="drives-refresh" class="button secondary" type="button" hidden>Procurar discos de novo</button>
+            </div>
           </article>
-          <article class="panel meters">
+          <article class="panel meters" aria-label="Uso ao vivo de CPU, memória e atividade dos discos">
             <div><p class="eyebrow">CPU</p><svg id="cpu-meter" class="vu" aria-hidden="true"></svg><strong id="cpu-value"></strong></div>
             <div><p class="eyebrow">Mem</p><svg id="memory-meter" class="vu" aria-hidden="true"></svg><strong id="memory-value"></strong></div>
-            <div><p class="eyebrow">Disco</p><svg id="disk-meter" class="vu" aria-hidden="true"></svg><strong id="disk-value"></strong></div>
+            <div title="Tempo ativo do disco físico mais ocupado. O espaço ocupado aparece na barra ao lado."><p class="eyebrow">Disco</p><svg id="disk-meter" class="vu" aria-hidden="true"></svg><strong id="disk-value"></strong></div>
           </article>
         </div>
         <article class="panel">
@@ -91,7 +97,7 @@
         </article>
         <div class="home-foot">
           <p id="system-detail" class="file-meta"></p>
-          <p class="status" id="diagnostics-status" role="status"></p>
+          <p class="status" id="diagnostics-status" aria-live="off"></p>
         </div>
       </section>
 
@@ -146,7 +152,7 @@
       </section>
 
       <section id="mapa" class="view" aria-labelledby="map-title" hidden>
-        <div class="page-heading"><div><h1 id="map-title" data-pixel>Mapa de disco</h1><p>Veja quais pastas ocupam mais. Aqui nada é movido nem apagado.</p></div></div>
+        <div class="page-heading"><div><h1 id="map-title" data-pixel>Mapa de disco</h1><p>Escolha Todos os discos ou uma unidade no campo Área e clique em Mapear. No disco do Windows entra o perfil; nos outros, a unidade inteira. Aqui nada é movido nem apagado.</p></div></div>
         <div class="controls">
           <label for="map-root">Área</label>
           <select id="map-root" data-areas data-all></select>
@@ -216,7 +222,7 @@
       </section>
 
       <section id="grandes" class="view" aria-labelledby="big-title" hidden>
-        <div class="page-heading"><div><h1 id="big-title" data-pixel>Grandes e antigos</h1><p>Seus arquivos que mais ocupam e estão parados. Nada vem marcado.</p></div></div>
+        <div class="page-heading"><div><h1 id="big-title" data-pixel>Grandes e antigos</h1><p>Procure em Todos os discos ou escolha uma unidade no campo Área. Seus arquivos que mais ocupam e estão parados. Nada vem marcado.</p></div></div>
         <div class="controls">
           <label for="big-root">Área</label>
           <select id="big-root" data-areas data-all></select>

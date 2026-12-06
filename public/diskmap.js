@@ -99,6 +99,11 @@ const scan = () => work(measuring(byId('map-root').value), async () => {
 });
 
 export function setupDiskMap() {
+  byId('map-root').addEventListener('change', () => {
+    view = null;
+    byId('map-result').hidden = true;
+    status('map-status', '');
+  });
   byId('map-scan').addEventListener('click', scan);
   byId('map-up').addEventListener('click', () => enter(view.parentId));
 }

@@ -67,6 +67,7 @@ function showView() {
   const views = [...document.querySelectorAll('.view')];
   const current = views.find((view) => '#' + view.id === location.hash) || views[0];
   views.forEach((view) => { view.hidden = view !== current; });
+  document.dispatchEvent(new CustomEvent('nitido:tela', { detail: current.id }));
   document.querySelectorAll('nav a').forEach((link) => {
     if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -97,21 +98,63 @@ function decorate() {
 
 decorate();
 setupWindow();
-function offer(options, selects = '[data-areas]') {
+function offer(options, selects = '[data-areas]', driveOptions = false) {
   document.querySelectorAll(selects).forEach((select) => {
-    select.append(...options.map(([value, textContent]) => element('option', { value, textContent })));
+    select.append(...options.map(([value, textContent]) => {
+      const option = element('option', { value, textContent });
+      if (driveOptions) option.dataset.driveOption = 'true';
+      return option;
+    }));
   });
 }
 function offerDrives({ drives }) {
-  if (!drives.length) return;
-  // Where one result can cover everything: the map and the large files.
-  offer([['all', 'Todos os discos · seu perfil e ' + drives.map((drive) => drive.letter + ':').join(' ')]], '[data-all]');
+  const selected = [...document.querySelectorAll('[data-areas]')].map((select) => [select, select.value]);
+  document.querySelectorAll('option[data-drive-option]').forEach((option) => option.remove());
   offer(drives.map((drive) => [drive.id,
-    'Disco ' + drive.letter + ': · ' + bytes(drive.free) + ' livres' + (drive.removable ? ' · removível, sem Lixeira' : '')]));
+    'Disco ' + drive.letter + ': · ' + bytes(drive.free) + ' livres' + (drive.removable ? ' · removível, sem Lixeira' : '')]), '[data-areas]', true);
+  for (const [select, previous] of selected) {
+    if ([...select.options].some((option) => option.value === previous)) select.value = previous;
+    else {
+      select.value = select.hasAttribute('data-all') ? 'all' : 'profile';
+      select.dispatchEvent(new Event('change'));
+    }
+  }
+  text('drives-detail', drives.length ? 'Outros discos conectados: ' + drives.map((drive) =>
+    drive.letter + ': · ' + bytes(drive.free) + ' livres').join(' / ') + '.' : 'Nenhum outro disco conectado foi encontrado. Todos os discos inclui seu perfil no disco do Windows.');
+}
+
+async function refreshDrives() {
+  byId('drives-refresh').disabled = true;
+  try {
+    offerDrives(await request('/api/map/areas', {}));
+  } catch {
+    text('drives-detail', 'Não foi possível listar os outros discos. Clique em Procurar discos de novo para tentar novamente.');
+  } finally {
+    byId('drives-refresh').hidden = false;
+    byId('drives-refresh').disabled = false;
+  }
 }
 offer(areas);
+offer([['all', 'Todos os discos · seu perfil e as outras unidades conectadas']], '[data-all]');
+document.querySelectorAll('[data-all]').forEach((select) => { select.value = 'all'; });
 // Other drives are only offered while they are plugged in.
-request('/api/map/areas', {}).then(offerDrives).catch(() => {});
+refreshDrives();
+byId('drives-refresh').addEventListener('click', refreshDrives);
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('[data-map-root], [data-big-root]');
+  if (!link) return;
+  const select = byId(link.dataset.mapRoot ? 'map-root' : 'big-root');
+  if (select.disabled) {
+    event.preventDefault();
+    text('drives-detail', 'Aguarde a análise em andamento terminar para escolher outra área.');
+    return;
+  }
+  const value = link.dataset.mapRoot || link.dataset.bigRoot;
+  if (select.value !== value) {
+    select.value = value;
+    select.dispatchEvent(new Event('change'));
+  }
+});
 byId('export').addEventListener('click', exportScan);
 scanButtons.forEach((button) => button.addEventListener('click', () => scan(button.dataset.area)));
 setupHome();
