@@ -4,6 +4,23 @@
  */
 export const notes = Object.freeze([
   {
+    version: '0.5.0-beta.11',
+    date: '2026-12-06',
+    after: [],
+    sections: [{
+      title: 'Novidades e melhorias',
+      items: [
+        { title: 'Menu em grupos', text: 'As telas ficam agrupadas em Liberar espaço, Entender e Manter, sem numeração. Em janelas estreitas o menu vira uma coluna de ícones, com o nome ao passar o mouse.' },
+        { title: 'Início diz como está o disco', text: 'Uma frase colorida mostra se o disco está com espaço, ficando cheio ou quase cheio. Os outros discos aparecem com barras quadriculadas, e a tela avisa quando a limpeza libera pouco, com atalhos para Grandes, Cópias e Desinstalar.' },
+        { title: 'Botão principal que acompanha a etapa', text: 'Varrer, depois Limpar e, depois de limpar, Esvaziar a Lixeira para recuperar o espaço. As etapas Revisar e Enviar à Lixeira levam direto às telas. Varrer de novo virou um link discreto.' },
+        { title: 'Início mais limpo', text: 'CPU, memória e disco ficam numa linha no rodapé, as conquistas ficam recolhidas, e o aviso de leitura parcial diz qual área não pôde ser lida.' },
+        { title: 'Telas de busca explicam o que fazem', text: 'Grandes, Cópias, Restos, Atualizar e Mapa mostram um passo a passo antes do primeiro resultado.' },
+        { title: 'Marcar todos em cima da lista', text: 'Em Atualizar, o botão fica acima dos programas e alterna para Desmarcar todos.' },
+        { title: 'Leitura mais confortável', text: 'Nenhum texto fica abaixo de 12 px, e os botões comuns ficaram mais discretos para destacar a ação principal.' },
+      ],
+    }],
+  },
+  {
     version: '0.5.0-beta.10',
     date: '2026-12-06',
     after: [],

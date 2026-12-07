@@ -30,7 +30,11 @@ function update() {
   blocks(byId('updates-blocks'), 24, (index) => (index < lit ? 'junk' : 'off'));
   byId('updates-review').hidden = false;
   byId('updates-review').disabled = busy || count === 0;
-  byId('updates-all').disabled = busy || !items.some(open);
+  const choosable = items.filter(open);
+  const everyone = choosable.length > 0 && choosable.every((item) => selected.has(item.id));
+  byId('updates-all').disabled = busy || choosable.length === 0;
+  byId('updates-all').textContent = everyone ? 'Desmarcar todos' : 'Marcar todos';
+  text('updates-bar-count', items.length + (items.length === 1 ? ' programa com versão nova' : ' programas com versão nova'));
   byId('updates-confirm').hidden = true;
 }
 
@@ -124,7 +128,9 @@ export function openUpdates() {
 export function setupUpdates() {
   byId('updates-check').addEventListener('click', check);
   byId('updates-all').addEventListener('click', () => {
-    items.filter(open).forEach((item) => selected.add(item.id));
+    const choosable = items.filter(open);
+    if (choosable.every((item) => selected.has(item.id))) choosable.forEach((item) => selected.delete(item.id));
+    else choosable.forEach((item) => selected.add(item.id));
     byId('updates-items').replaceChildren(...items.map(row));
     update();
   });

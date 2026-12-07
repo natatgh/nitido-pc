@@ -132,7 +132,7 @@ export function createDiskMap({
   async function areas() {
     const present = await drives().catch(() => []);
     const known = new Set(roots.map((area) => area.id));
-    return { drives: present.filter((drive) => known.has(drive.id)).map(({ id, letter, removable, free }) => ({ id, letter, removable, free })) };
+    return { drives: present.filter((drive) => known.has(drive.id)).map(({ id, letter, removable, free, total }) => ({ id, letter, removable, free, total })) };
   }
 
   async function duplicates({ scanId } = {}, { signal } = {}) {

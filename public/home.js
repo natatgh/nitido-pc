@@ -4,6 +4,7 @@ import { blocks, icons, mascot, pixelText, sprite } from './pixel.js';
 
 const ptTime = new Intl.DateTimeFormat('pt-BR', { timeStyle: 'medium' });
 const diskBlocks = 48;
+const driveBlocks = 40;
 const meterBlocks = 12;
 const megabyte = 1024 ** 2;
 const trophies = [
@@ -66,11 +67,69 @@ function drawDisk() {
     'Projeção: ' + bytes(volume.freeBytes + reviewable) + ' livres se você limpar o que foi listado e esvaziar a Lixeira.');
 }
 
+const levelOf = (share) => (share < 0.1 ? 'bad' : share < 0.2 ? 'warn' : 'ok');
+const states = {
+  bad: ['Seu disco está quase cheio', 'Vale limpar agora e procurar arquivos grandes e parados.'],
+  warn: ['Seu disco está ficando cheio', 'Uma limpeza e uma olhada nos arquivos grandes ajudam.'],
+  ok: ['Seu disco tem espaço de sobra', 'Dá para manter assim com uma limpeza de vez em quando.'],
+};
+
+/** When the scan is a drop in the disk, say so and point to what can free more. */
+function drawImpact() {
+  const box = byId('home-impact');
+  const share = volume?.totalBytes > 0 && reviewable !== null ? reviewable / volume.totalBytes : null;
+  const full = volume?.totalBytes > 0 && levelOf(volume.freeBytes / volume.totalBytes) !== 'ok';
+  box.hidden = !(share !== null && share < 0.02 && full);
+  if (box.hidden) return;
+  const percent = (share * 100).toLocaleString('pt-BR', { maximumFractionDigits: 2 });
+  box.replaceChildren('Isso é só ' + percent + '% do disco. Para liberar mais, veja ',
+    element('a', { href: '#grandes', textContent: 'Grandes e antigos' }), ', ',
+    element('a', { href: '#copias', textContent: 'Cópias' }), ' e ',
+    element('a', { href: '#programas', textContent: 'Desinstalar' }), '.');
+}
+
+/** One sentence on how the Windows disk is, coloured by how full it is. */
+function drawState() {
+  const box = byId('home-state');
+  if (!(volume?.totalBytes > 0)) {
+    box.dataset.level = '';
+    text('state-title', 'Disco indisponível');
+    text('state-detail', 'Não foi possível medir o espaço agora.');
+    return;
+  }
+  const share = volume.freeBytes / volume.totalBytes;
+  const [title, advice] = states[levelOf(share)];
+  box.dataset.level = levelOf(share);
+  text('state-title', title + ': ' + bytes(volume.freeBytes) + ' livres de ' + bytes(volume.totalBytes));
+  text('state-detail', Math.round(share * 100) + '% livre. ' + advice);
+}
+
+/** The other drives, one line each: letter, how full and how much is left. */
+export function showDrives(drives) {
+  byId('drives-list').replaceChildren(...drives.map((drive) => {
+    const known = drive.total > 0;
+    const share = known ? drive.free / drive.total : 1;
+    const level = known ? levelOf(share) : '';
+    const bar = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    bar.setAttribute('class', 'drive-blocks');
+    bar.setAttribute('role', 'img');
+    bar.setAttribute('aria-label', known ? Math.round((1 - share) * 100) + '% ocupado' : 'Ocupação desconhecida');
+    const lit = known ? Math.round((1 - share) * driveBlocks) : 0;
+    blocks(bar, driveBlocks, (index) => (index >= lit ? 'off' : level === 'bad' ? 'low' : level === 'warn' ? 'junk' : 'used'));
+    const row = element('li', {},
+      element('b', { textContent: drive.letter + ':' }), bar,
+      element('span', { className: 'drive-free', textContent: bytes(drive.free) + ' livres' + (known ? ' de ' + bytes(drive.total) : '') +
+        (drive.removable ? ' · removível, sem Lixeira' : '') }));
+    row.dataset.level = level;
+    return row;
+  }));
+}
+
 function meter(id, percent) {
   const known = Number.isFinite(percent);
   const lit = known ? Math.round((percent / 100) * meterBlocks) : 0;
-  blocks(byId(id + '-meter'), meterBlocks, (index) => (index >= lit ? 'off' : percent >= 85 ? 'hot' : 'on'), true);
-  pixelText(byId(id + '-value'), known ? percent + '%' : '—');
+  blocks(byId(id + '-meter'), meterBlocks, (index) => (index >= lit ? 'off' : percent >= 85 ? 'hot' : 'on'));
+  text(id + '-value', known ? percent + '%' : '—');
 }
 
 function refresh(manual = false) {
@@ -90,6 +149,8 @@ function refresh(manual = false) {
         bytes(system.memoryFreeBytes) + ' de memória disponíveis');
       text('disk-detail', known ? bytes(volume.freeBytes) + ' livres de ' + bytes(volume.totalBytes) : 'Indisponível');
       drawDisk();
+      drawState();
+      drawImpact();
       status('diagnostics-status', 'Ao vivo · ' + ptTime.format(new Date(system.collectedAt)) + '.');
     } catch (error) {
       ['cpu', 'memory', 'disk'].forEach((id) => meter(id, null));
@@ -109,6 +170,7 @@ export async function loadTrophies() {
     const { items } = await request('/api/trash/list', {});
     badge('lixeira', items.some((item) => item.available));
     const score = { files: items.length, bytes: items.reduce((total, item) => total + item.bytes, 0) };
+    text('trophy-count', trophies.filter((trophy) => trophy.won(score)).length + ' de ' + trophies.length);
     text('trophy-score', score.files ? files(score.files) + ' no histórico da Lixeira · ' + bytes(score.bytes) :
       'Nada na Lixeira pelo Nítido PC ainda.');
     byId('trophies').replaceChildren(...trophies.map((trophy) => {
@@ -129,6 +191,7 @@ function showPlan({ detail: plan }) {
   showTotal(reviewable);
   // The projection is available at once, without waiting for new measures.
   drawDisk();
+  drawImpact();
   text('home-detail', files(count) + ' sem alterações há pelo menos ' + plan.minimumAgeDays + ' dias. Estimativa.');
   byId('home-categories').replaceChildren(...plan.categories.map((category) => element('li', {},
     element('span', { textContent: category.label }),
@@ -137,7 +200,9 @@ function showPlan({ detail: plan }) {
   step(count ? 2 : 1);
   const found = count ? 'Achei coisa! Já marquei. É só apertar LIMPAR.' : 'Nada para limpar agora.';
   say(count ? 'achou' : 'limpo', plan.cancelled ? 'Parei no meio. Nada veio marcado.' : found);
-  const partial = plan.categories.some((category) => category.partial) ? 'Leitura parcial em alguma área.' : 'Varredura concluída.';
+  const unread = plan.categories.filter((category) => category.partial).map((category) => category.label);
+  const partial = unread.length ? 'Parte de ' + unread.join(' e de ') + ' não pôde ser lida (itens bloqueados ou limite da busca). O total pode ser maior.' :
+    'Varredura concluída.';
   status('home-status', plan.cancelled ? 'Varredura cancelada: resultado parcial.' : partial);
 }
 
@@ -158,12 +223,20 @@ async function smartScan() {
   }
 }
 
-/** After a scan, cleaning is the main action and scanning again steps back. */
-function showActions(found) {
+/**
+ * The main action follows the state: scan, then clean, then empty the Recycle Bin, because moved
+ * files still take the disk. Scanning again steps back into a plain link.
+ */
+function showActions(found, cleaned = false) {
   byId('home-clean').hidden = !found;
   byId('home-review').hidden = !found;
   byId('home-selected').hidden = !found;
-  byId('smart-scan').classList.toggle('quiet', found);
+  byId('home-bin').hidden = !cleaned;
+  const scan = byId('smart-scan');
+  const quiet = found || cleaned;
+  scan.classList.toggle('quiet', quiet);
+  if (quiet) scan.textContent = 'Varrer de novo';
+  else pixelText(scan, 'Varrer');
 }
 
 function showSelection({ detail }) {
@@ -175,10 +248,11 @@ function showSelection({ detail }) {
 function forget() {
   reviewable = null;
   showAfter = false;
+  drawImpact();
   showTotal(null);
   text('home-detail', 'Faça uma nova varredura para medir.');
   byId('home-categories').replaceChildren();
-  showActions(false);
+  showActions(false, true);
   status('home-status', '');
   step(3);
   say('limpo', 'Rodada feita! O espaço só volta quando a Lixeira for esvaziada.');

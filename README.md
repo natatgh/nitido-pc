@@ -1,6 +1,6 @@
 # Nítido PC
 
-Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.10 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo todos os discos em uma análise), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
+Painel local em português para entender onde o espaço do SSD ou HD está indo no Windows. É gratuito e de código aberto, sob a [licença MIT](LICENSE). A versão 0.5.0-beta.11 reúne diagnóstico, limpeza revisada, mapa de disco (incluindo todos os discos em uma análise), remoção de cópias e de arquivos grandes, atualização e desinstalação de programas, restos no AppData, histórico da Lixeira, programas que abrem com o Windows, ajustes com desfazer, manutenção do Windows e um relatório antes e depois para atendimentos.
 
 ## Baixar
 
@@ -20,7 +20,7 @@ A partir do repositório, com Windows e Node.js 22 ou superior, sem administrado
 
 ## Telas
 
-- **Início:** varredura automática (só leitura) ao abrir, botão Limpar com confirmação, total único em dígitos de pixel, mascote que reage, etapas, disco antes e projeção depois, medidores ao vivo de CPU, memória e atividade dos discos (o mais ocupado), com pausa quando a tela fica oculta, e conquistas calculadas só pelo histórico real da Lixeira. Letras e desenhos são próprios (`public/pixel.js`).
+- **Início:** varredura automática (só leitura) ao abrir, botão Limpar com confirmação, total único em dígitos de pixel, mascote que reage, etapas, frase de estado do disco, todos os discos, disco antes e projeção depois, medidores ao vivo de CPU, memória e atividade dos discos (o mais ocupado), com pausa quando a tela fica oculta, e conquistas calculadas só pelo histórico real da Lixeira. Letras e desenhos são próprios (`public/pixel.js`).
 - **Limpeza:** temporários do perfil e caches de shaders NVIDIA (DirectX e OpenGL), apenas arquivos sem alterações há sete dias. Cada categoria lista os 300 maiores; marcar o nome da área inclui todos os elegíveis, também os não listados, até 2.000 por rodada. As áreas vêm marcadas; nada é movido sem confirmação. Em **Cópias**, nada vem marcado.
 - **Mapa de disco:** anel clicável e lista das maiores pastas e arquivos de Downloads, Documentos, Área de Trabalho, Imagens, Vídeos, Músicas ou do perfil, sem seguir links. Inclui a análise rápida com exportação em JSON.
 - **Cópias:** arquivos idênticos pelo SHA-256 do conteúdo inteiro, a partir de 1 MB. Ao menos uma cópia de cada grupo fica no lugar e é mantida aberta enquanto as outras vão para a Lixeira. Ficam fora `AppData`, pastas do OneDrive, arquivos sem conteúdo totalmente local (inclui compactados e esparsos), vínculos e nomes terminados em ponto ou espaço.

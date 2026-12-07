@@ -2,7 +2,7 @@ import { byId, bytes, element, ptNumber, request, status, text } from './api-cli
 import { openCleanup, setupCleanup } from './cleanup.js';
 import { setupCopies } from './copies.js';
 import { setupDiskMap } from './diskmap.js';
-import { loadTrophies, setupHome } from './home.js';
+import { loadTrophies, setupHome, showDrives } from './home.js';
 import { setupLarge } from './large.js';
 import { icons, mascot, pixelText, sprite } from './pixel.js';
 import { openStartup, setupStartup } from './startup.js';
@@ -89,7 +89,11 @@ function showView() {
 
 function decorate() {
   document.querySelectorAll('[data-pixel]').forEach((node) => pixelText(node, node.textContent));
-  document.querySelectorAll('[data-icon]').forEach((link) => link.prepend(sprite(icons[link.dataset.icon], 'icon')));
+  document.querySelectorAll('[data-icon]').forEach((link) => {
+    const name = link.textContent.trim();
+    link.title = name;
+    link.replaceChildren(sprite(icons[link.dataset.icon], 'icon'), element('span', { className: 'nav-text', textContent: name }));
+  });
   document.querySelectorAll('[data-sprite]').forEach((node) => node.append(sprite(mascot('pronto'), 'mini')));
   document.querySelectorAll('.view:not(#inicio) .page-heading').forEach((heading) => {
     heading.prepend(sprite(icons[heading.closest('.view').id], 'badge'));
@@ -119,8 +123,8 @@ function offerDrives({ drives }) {
       select.dispatchEvent(new Event('change'));
     }
   }
-  text('drives-detail', drives.length ? 'Outros discos conectados: ' + drives.map((drive) =>
-    drive.letter + ': · ' + bytes(drive.free) + ' livres').join(' / ') + '.' : 'Nenhum outro disco conectado foi encontrado. Todos os discos inclui seu perfil no disco do Windows.');
+  showDrives(drives);
+  text('drives-detail', drives.length ? '' : 'Nenhum outro disco conectado foi encontrado. Todos os discos inclui seu perfil no disco do Windows.');
 }
 
 async function refreshDrives() {

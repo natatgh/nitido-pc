@@ -16,19 +16,28 @@
     <header class="sidebar">
       <a class="brand" href="#inicio"><span class="brand-mark" data-sprite="mascot"></span>Nítido PC <small>Beta</small></a>
       <nav aria-label="Telas">
-        <a href="#inicio" data-icon="inicio"><i>00</i>Início</a>
-        <a href="#limpeza" data-icon="limpeza"><i>01</i>Limpeza</a>
-        <a href="#mapa" data-icon="mapa"><i>02</i>Mapa</a>
-        <a href="#copias" data-icon="copias"><i>03</i>Cópias</a>
-        <a href="#grandes" data-icon="grandes"><i>04</i>Grandes</a>
-        <a href="#atualizacoes" data-icon="atualizacoes"><i>05</i>Atualizar</a>
-        <a href="#programas" data-icon="programas"><i>06</i>Desinstalar</a>
-        <a href="#restos" data-icon="restos"><i>07</i>Restos</a>
-        <a href="#lixeira" data-icon="lixeira"><i>08</i>Lixeira</a>
-        <a href="#ao-ligar" data-icon="ao-ligar"><i>09</i>Ao ligar</a>
-        <a href="#ajustes" data-icon="ajustes"><i>10</i>Ajustes</a>
-        <a href="#ferramentas" data-icon="ferramentas"><i>11</i>Ferramentas</a>
-        <a href="#relatorio" data-icon="relatorio"><i>12</i>Relatório</a>
+        <a href="#inicio" data-icon="inicio">Início</a>
+        <div class="nav-group" role="group" aria-labelledby="nav-liberar">
+          <p id="nav-liberar" class="nav-label">Liberar espaço</p>
+          <a href="#limpeza" data-icon="limpeza">Limpeza</a>
+          <a href="#copias" data-icon="copias">Cópias</a>
+          <a href="#grandes" data-icon="grandes">Grandes</a>
+          <a href="#restos" data-icon="restos">Restos</a>
+          <a href="#lixeira" data-icon="lixeira">Lixeira</a>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-entender">
+          <p id="nav-entender" class="nav-label">Entender</p>
+          <a href="#mapa" data-icon="mapa">Mapa</a>
+          <a href="#relatorio" data-icon="relatorio">Relatório</a>
+        </div>
+        <div class="nav-group" role="group" aria-labelledby="nav-manter">
+          <p id="nav-manter" class="nav-label">Manter</p>
+          <a href="#atualizacoes" data-icon="atualizacoes">Atualizar</a>
+          <a href="#programas" data-icon="programas">Desinstalar</a>
+          <a href="#ao-ligar" data-icon="ao-ligar">Ao ligar</a>
+          <a href="#ajustes" data-icon="ajustes">Ajustes</a>
+          <a href="#ferramentas" data-icon="ferramentas">Ferramentas</a>
+        </div>
       </nav>
       <p class="sidebar-note"><span aria-hidden="true"></span> Funciona só neste computador</p>
     </header>
@@ -43,14 +52,17 @@
           <p id="version-notice-text" role="status"></p>
           <div id="version-notice-actions" class="controls"></div>
         </article>
-        <ol id="quest" class="quest" aria-label="Etapas da limpeza">
-          <li data-step="1">Varrer</li><li data-step="2">Revisar</li><li data-step="3">Enviar à Lixeira</li>
-        </ol>
         <div class="hero">
           <article class="panel screen">
-            <p class="eyebrow">Canal 00 · para revisar</p>
+            <div class="screen-head">
+              <p class="eyebrow">Para revisar</p>
+              <ol id="quest" class="quest" aria-label="Etapas da limpeza">
+                <li data-step="1">Varrer</li><li data-step="2"><a href="#limpeza">Revisar</a></li><li data-step="3"><a href="#lixeira">Enviar à Lixeira</a></li>
+              </ol>
+            </div>
             <div class="readout"><strong id="home-found" class="digits"></strong><span id="home-unit" class="unit"></span></div>
             <p id="home-detail">Faça uma varredura para medir.</p>
+            <p id="home-impact" class="notice" hidden></p>
             <svg id="home-blocks" class="strip" aria-hidden="true"></svg>
             <ul id="home-categories" class="tiles"></ul>
           </article>
@@ -61,14 +73,20 @@
             <div class="pilot-more">
               <a id="home-review" class="button secondary" href="#limpeza" hidden>Escolher itens</a>
               <button id="smart-scan" class="arcade" type="button" data-pixel>Varrer</button>
+              <a id="home-bin" class="button primary big" href="#lixeira" hidden>Esvaziar a Lixeira para recuperar o espaço</a>
             </div>
             <p id="home-status" class="status" role="status"></p>
           </article>
         </div>
         <div class="deck">
-          <article class="panel">
+          <article class="panel health" aria-label="Saúde do PC">
+           <div class="health-disk">
+            <div id="home-state" class="state" data-level="">
+              <strong id="state-title">Lendo o disco…</strong>
+              <span id="state-detail"></span>
+            </div>
             <div class="result-heading">
-              <div><p class="eyebrow">Disco do perfil</p><p id="disk-detail">Consultando…</p></div>
+              <div><p class="eyebrow">Disco do Windows</p><p id="disk-detail">Consultando…</p></div>
               <div class="toggle" role="group" aria-label="Visão do disco">
                 <button id="disk-before-button" type="button" aria-pressed="true">Antes</button>
                 <button id="disk-after-button" type="button" aria-pressed="false" disabled>Depois</button>
@@ -77,26 +95,27 @@
             <svg id="disk-blocks" class="strip tall-strip" role="img"></svg>
             <p class="legend"><span class="k-used">Ocupado</span><span class="k-junk">Para revisar</span><span class="k-free">Livre</span></p>
             <p id="disk-forecast" class="file-meta">A projeção aparece depois da varredura.</p>
+            <ul id="drives-list" class="drives" aria-label="Outros discos"></ul>
             <p id="drives-detail" class="file-meta">Procurando outros discos conectados…</p>
             <div class="controls">
               <a class="button secondary" href="#mapa" data-map-root="all">Mapa de todos os discos</a>
               <a class="button secondary" href="#grandes" data-big-root="all">Grandes em todos os discos</a>
               <button id="drives-refresh" class="button secondary" type="button" hidden>Procurar discos de novo</button>
             </div>
-          </article>
-          <article class="panel meters" aria-label="Uso ao vivo de CPU, memória e atividade dos discos">
-            <div><p class="eyebrow">CPU</p><svg id="cpu-meter" class="vu" aria-hidden="true"></svg><strong id="cpu-value"></strong></div>
-            <div><p class="eyebrow">Mem</p><svg id="memory-meter" class="vu" aria-hidden="true"></svg><strong id="memory-value"></strong></div>
-            <div title="Tempo ativo do disco físico mais ocupado. O espaço ocupado aparece na barra ao lado."><p class="eyebrow">Disco</p><svg id="disk-meter" class="vu" aria-hidden="true"></svg><strong id="disk-value"></strong></div>
+           </div>
           </article>
         </div>
-        <article class="panel">
-          <p class="eyebrow">Conquistas</p>
-          <p id="trophy-score" class="file-meta">Nada na Lixeira pelo Nítido PC ainda.</p>
+        <details class="panel trophy-box">
+          <summary><span class="eyebrow">Conquistas</span><span id="trophy-count" class="trophy-count">0 de 4</span><span id="trophy-score" class="file-meta">Nada na Lixeira pelo Nítido PC ainda.</span></summary>
           <ul id="trophies" class="trophies"></ul>
-        </article>
+        </details>
         <div class="home-foot">
           <p id="system-detail" class="file-meta"></p>
+          <div class="meters" role="group" aria-label="Uso ao vivo de CPU, memória e atividade dos discos">
+            <span><b>CPU</b><svg id="cpu-meter" class="hbar" aria-hidden="true"></svg><strong id="cpu-value"></strong></span>
+            <span><b>Mem</b><svg id="memory-meter" class="hbar" aria-hidden="true"></svg><strong id="memory-value"></strong></span>
+            <span title="Tempo ativo do disco físico mais ocupado. O espaço ocupado aparece na barra do disco."><b>Disco</b><svg id="disk-meter" class="hbar" aria-hidden="true"></svg><strong id="disk-value"></strong></span>
+          </div>
           <p class="status" id="diagnostics-status" aria-live="off"></p>
         </div>
       </section>
@@ -170,6 +189,11 @@
           <div id="map-files-wrap"><h3>Maiores arquivos nesta pasta</h3><ul id="map-files" class="file-list outcome"></ul></div>
           </div>
         </article>
+        <article id="map-intro" class="panel intro">
+          <h2>Veja o que ocupa o seu disco</h2>
+          <p class="file-meta">Desenha as maiores pastas e arquivos. Aqui nada é movido nem apagado.</p>
+          <ol class="how"><li><b>1</b><span>Escolha a área e aperte Mapear.</span></li><li><b>2</b><span>Clique numa fatia ou numa pasta para entrar nela.</span></li><li><b>3</b><span>Abra o local no Explorador para decidir o que fazer.</span></li></ol>
+        </article>
         <details class="panel">
           <summary>Análise rápida de temporários e Downloads, com exportação</summary>
           <div class="controls">
@@ -214,6 +238,11 @@
             </aside>
           </div>
         </div>
+        <article id="copies-intro" class="panel intro">
+          <h2>Ache arquivos repetidos</h2>
+          <p class="file-meta">Compara o conteúdo inteiro dos arquivos, não só o nome. Sempre fica ao menos uma cópia de cada.</p>
+          <ol class="how"><li><b>1</b><span>Escolha a área e aperte Procurar cópias.</span></li><li><b>2</b><span>Revise os grupos e marque as cópias que sobram.</span></li><li><b>3</b><span>Confirme: as cópias vão para a Lixeira e dá para restaurar.</span></li></ol>
+        </article>
         <article id="copies-outcome" class="panel" hidden>
           <h2>Resultado</h2><p id="copies-outcome-text"></p>
           <p><a href="#lixeira">Ver e restaurar na tela Lixeira</a></p>
@@ -257,6 +286,11 @@
             </aside>
           </div>
         </div>
+        <article id="big-intro" class="panel intro">
+          <h2>Ache o que mais pesa</h2>
+          <p class="file-meta">Lista os seus arquivos grandes e parados nos discos. Pode levar de alguns segundos a alguns minutos.</p>
+          <ol class="how"><li><b>1</b><span>Ajuste o tamanho e o tempo parado e aperte Procurar.</span></li><li><b>2</b><span>Marque só o que você quer tirar. Nada vem marcado.</span></li><li><b>3</b><span>Confirme: tudo vai para a Lixeira e dá para restaurar.</span></li></ol>
+        </article>
         <article id="big-outcome" class="panel" hidden>
           <h2>Resultado</h2><p id="big-outcome-text"></p>
           <p><a href="#lixeira">Ver e restaurar na tela Lixeira</a></p>
@@ -270,13 +304,17 @@
           <button id="updates-check" class="button primary" type="button">Procurar atualizações</button>
         </div>
         <p id="updates-status" class="status" role="status"></p>
-        <div id="updates-result" class="channel" hidden>
+        <div id="updates-result" class="result-stack" hidden>
+         <div class="list-bar">
+          <button id="updates-all" class="button secondary" type="button">Marcar todos</button>
+          <span id="updates-bar-count" class="file-meta"></span>
+         </div>
+         <div class="channel">
           <ul id="updates-items" class="file-list outcome tall panel channel-list"></ul>
           <aside class="panel dock">
             <p class="eyebrow">Selecionado</p>
             <p class="total"><strong id="updates-selected"></strong> <span id="updates-count"></span></p>
             <svg id="updates-blocks" class="strip" aria-hidden="true"></svg>
-            <button id="updates-all" class="button secondary" type="button">Marcar todos</button>
             <button id="updates-review" class="arcade" type="button" data-pixel disabled>Atualizar</button>
             <div id="updates-confirm" class="confirm" role="group" aria-labelledby="updates-confirm-text" hidden>
               <p id="updates-confirm-text"></p>
@@ -284,7 +322,13 @@
               <button id="updates-no" class="button secondary" type="button">Voltar</button>
             </div>
           </aside>
+         </div>
         </div>
+        <article id="updates-intro" class="panel intro">
+          <h2>Atualize sem abrir cada programa</h2>
+          <p class="file-meta">Usa o winget do Windows para achar programas com versão nova e atualizá-los daqui.</p>
+          <ol class="how"><li><b>1</b><span>Aperte Procurar atualizações.</span></li><li><b>2</b><span>Marque os programas que quer atualizar.</span></li><li><b>3</b><span>Confirme: eles são atualizados um por vez.</span></li></ol>
+        </article>
       </section>
 
       <section id="programas" class="view" aria-labelledby="programs-title" hidden>
@@ -325,6 +369,11 @@
             </div>
           </aside>
         </div>
+        <article id="rest-intro" class="panel intro">
+          <h2>Ache o que ficou para trás</h2>
+          <p class="file-meta">Procura pastas do AppData que nenhum programa instalado reclama. É um palpite, por isso você confere antes.</p>
+          <ol class="how"><li><b>1</b><span>Escolha há quanto tempo a pasta está parada e aperte Procurar restos.</span></li><li><b>2</b><span>Confira cada pasta e marque as que pode tirar.</span></li><li><b>3</b><span>Confirme: vai para a Lixeira e dá para restaurar.</span></li></ol>
+        </article>
         <article id="rest-outcome" class="panel" hidden>
           <h2>Resultado</h2><p id="rest-outcome-text"></p>
           <p><a href="#lixeira">Ver e restaurar na tela Lixeira</a></p>
