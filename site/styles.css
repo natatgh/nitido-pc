@@ -1,35 +1,35 @@
 /* World: the handheld console of the app, set on a table. Tokens follow public/styles.css. */
 :root {
-  --bg: #e9eceb;
-  --panel: #f8f9f8;
+  --bg: #ecebf4;
+  --panel: #f8f7fd;
   --raised: #ffffff;
-  --text: #17201e;
-  --muted: #4b5854;
-  --line: #c0c8c5;
-  --edge: #87938f;
-  --accent: #17626a;
-  --action: #f4bd3a;
-  --action-edge: #a87408;
-  --action-text: #211800;
-  --ok: #17694a;
+  --text: #17142b;
+  --muted: #4d4872;
+  --line: #bcb7d8;
+  --edge: #8d86b5;
+  --accent: #4a31b8;
+  --action: #ffd166;
+  --action-edge: #a87718;
+  --action-text: #17142b;
+  --ok: #0d6b4c;
   --pending: #7a5200;
-  --case: #d5dad8;
+  --case: #dfddeb;
   --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
   --text-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #171b1a;
-    --panel: #1f2423;
-    --raised: #2b3230;
-    --text: #edf1ef;
-    --muted: #a9b5b1;
-    --line: #3b4441;
-    --edge: #0a0c0b;
-    --accent: #83c5ca;
-    --ok: #7fd3a4;
-    --pending: #f4bd3a;
-    --case: #101312;
+    --bg: #08070f;
+    --panel: #15132a;
+    --raised: #221f40;
+    --text: #f3f1ff;
+    --muted: #aba6d3;
+    --line: #36325e;
+    --edge: #000000;
+    --accent: #b49cff;
+    --ok: #7ef0c0;
+    --pending: #ffd166;
+    --case: #1c1a2e;
   }
 }
 
@@ -39,6 +39,8 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.5 var(
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 h2 { font-size: clamp(24px, 1.2vw + 16px, 31px); line-height: 1.2; text-wrap: balance; }
 h3 { font-size: 20px; line-height: 1.2; }
+/* Labels, titles and numbers use the terminal letter of the app; sentences use the one of Windows. */
+h2, h3, .brand, .top nav, .state, .frieze strong, .path li::before, .more dt, th, .ledger td:last-child, .faq summary, .closing { font-family: var(--mono); }
 p { text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: var(--accent); }
@@ -69,7 +71,7 @@ a { color: var(--accent); }
 .headline .px { width: calc(var(--cells) * var(--cell)); --cell: min(4.1px, 1.13vw); }
 .lead { font-size: 20px; color: var(--muted); max-width: 34ch; }
 .actions { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--edge); border-radius: 8px; font: 600 16px var(--text-font); text-decoration: none; transition: transform .12s ease-out, background-color .12s ease-out; }
+.button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border: 1px solid var(--edge); border-radius: 8px; font: 600 15px var(--mono); text-decoration: none; transition: transform .12s ease-out, background-color .12s ease-out; }
 .button.action { background: var(--action); border-color: var(--action-edge); color: var(--action-text); box-shadow: 0 4px 0 var(--action-edge); }
 .button.action:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--action-edge); }
 .button.line { color: var(--text); background: var(--raised); box-shadow: 0 3px 0 var(--edge); }
@@ -97,7 +99,7 @@ a { color: var(--accent); }
 /* screens: console channels */
 .chapter-head.row { display: grid; gap: 24px; margin-bottom: 32px; }
 .channels { display: flex; flex-wrap: wrap; gap: 8px; }
-.channels button { min-height: 44px; padding: 0 16px; color: var(--text); background: var(--raised); border: 1px solid var(--edge); border-radius: 8px; font: 600 16px var(--text-font); cursor: pointer; }
+.channels button { min-height: 44px; padding: 0 16px; color: var(--text); background: var(--raised); border: 1px solid var(--edge); border-radius: 8px; font: 600 15px var(--mono); cursor: pointer; }
 .channels button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .screen-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-top: 32px; }
 .screen-foot > p:first-child { max-width: 56ch; }

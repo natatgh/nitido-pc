@@ -10,11 +10,12 @@ export const notes = Object.freeze([
     sections: [{
       title: 'Novidades e melhorias',
       items: [
-        { title: 'Claro ou escuro', text: 'O app segue o tema do Windows. O amarelo marca o que pode sair e a ação principal; o vermelho, o que não tem volta.' },
+        { title: 'Claro ou escuro', text: 'O app segue o tema do Windows, com o roxo e o amarelo de sempre. O amarelo marca o que pode sair e a ação principal; o vermelho, o que não tem volta.' },
         { title: 'Início mais direta', text: 'Um visor mostra o espaço livre no disco do Windows. Ao lado, um botão só indica o próximo passo: Varrer, Limpar ou abrir a Lixeira. As etapas, a alternância Antes/Depois e o botão Atualizar medidas saíram.' },
         { title: 'Telas com menos texto', text: 'Cada tela explica o que faz em um parágrafo curto, no lugar do passo a passo. As listas usam linhas simples.' },
+        { title: 'Terminal em qualquer tema', text: 'O terminal que mostra cada tarefa continua escuro também no tema claro.' },
         { title: 'Janela estreita', text: 'O menu vira uma linha que desliza para o lado e mantém à vista a tela aberta.' },
-        { title: 'Ícone novo', text: 'O ícone do programa usa as mesmas cores do app.' },
+        { title: 'Medidores sempre à vista', text: 'Processador, memória e atividade do disco ficam em um rodapé fixo em todas as telas. A leitura pausa quando a janela fica oculta.' },
       ],
     }, {
       title: 'Correções',

@@ -1,7 +1,7 @@
 /** Builds the program icon from the mascot drawn in the interface, so no image file is shipped. */
 import { mascot } from '../public/pixel.js';
 
-const colors = { k: '0d3a40', v: '2f8a92', d: '10201f', e: '8fe3b4', m: '8fe3b4', y: 'f4bd3a' };
+const colors = { k: '5a4ca6', v: 'b49cff', d: '1a1633', e: '7ef0c0', m: '7ef0c0', y: 'ffd166' };
 
 function bitmap(rows, scale) {
   const side = Math.max(rows.length, rows[0].length);

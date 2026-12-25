@@ -1,20 +1,21 @@
 ---
 name: Nítido PC, página do produto
 colors:
-  fundo: "#e9eceb"
-  superficie: "#f8f9f8"
-  carcaca: "#d5dad8"
-  tinta: "#17201e"
-  tinta-2: "#4b5854"
-  linha: "#c0c8c5"
-  petroleo: "#17626a"
-  acao: "#f4bd3a"
-  acao-texto: "#211800"
-  ok: "#17694a"
+  fundo: "#ecebf4"
+  superficie: "#f8f7fd"
+  carcaca: "#dfddeb"
+  tinta: "#17142b"
+  tinta-2: "#4d4872"
+  linha: "#bcb7d8"
+  roxo: "#4a31b8"
+  dark-roxo: "#b49cff"
+  acao: "#ffd166"
+  acao-texto: "#17142b"
+  ok: "#0d6b4c"
   alerta: "#7a5200"
-  dark-fundo: "#171b1a"
-  dark-superficie: "#1f2423"
-  dark-tinta: "#edf1ef"
+  dark-fundo: "#08070f"
+  dark-superficie: "#15132a"
+  dark-tinta: "#f3f1ff"
 ---
 
 # Design da página do produto
@@ -25,8 +26,9 @@ Feito com a skill `cara-propria`. Os tokens estão em `styles.css` e seguem os d
 
 - **Material:** o console de mão do app. Dele ficam o visor escuro, a letra de pixel e as teclas que afundam. O resto é superfície lisa para ler.
 - **Luz:** linha de 1px. Só tecla tem sombra dura embaixo. Sem sombra difusa, brilho, gradiente ou vidro.
-- **Cor com função:** amarelo é o que pode sair e a ação que tira; petróleo é navegação e espaço ocupado; vermelho é o que não tem volta. Um botão amarelo por tela.
-- **Voz:** letra de pixel (`pixel.js`, cópia de `public/pixel.js`) só em título de tela, visor e botão principal; Segoe UI Variable no resto, porque o produto é para Windows; Cascadia Mono só em caminhos e registro. Nenhuma fonte é baixada.
+- **Cor com função:** amarelo é o que pode sair e a ação que tira; roxo é navegação e espaço ocupado; vermelho é o que não tem volta. Um botão amarelo por tela.
+- **Terminal:** toda tarefa em andamento mostra um terminal escuro nos dois temas: texto verde, `>` em cada linha, total em amarelo e cursor piscando. Ao terminar, ele fica recolhido em Ver registro.
+- **Voz:** letra de pixel (`pixel.js`, cópia de `public/pixel.js`) só em título de tela, visor e botão principal; Cascadia Mono em menu, botões, títulos de seção, rótulos, estados, números e caminhos; Segoe UI Variable só nas frases de explicação, que são para ler. Nenhuma fonte é baixada.
 
 ## Capítulos
 

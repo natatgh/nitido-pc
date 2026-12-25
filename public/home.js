@@ -17,11 +17,10 @@ let volume = null;
 let reviewable = null;
 let refreshTimer = null;
 let refreshing = null;
-const homeVisible = () => !document.hidden && !byId('inicio').hidden;
 
 function followMetrics() {
   clearTimeout(refreshTimer);
-  if (homeVisible()) refresh();
+  if (!document.hidden) refresh();
 }
 
 function say(mood, line) {
@@ -136,7 +135,7 @@ function refresh() {
       status('diagnostics-status', error.message || 'Diagnóstico indisponível.', true);
     } finally {
       refreshing = null;
-      if (homeVisible()) refreshTimer = setTimeout(refresh, 2000);
+      if (!document.hidden) refreshTimer = setTimeout(refresh, 2000);
     }
   })();
   return refreshing;
@@ -235,7 +234,6 @@ function forget() {
 export function setupHome() {
   document.addEventListener('nitido:limpeza', forget);
   document.addEventListener('visibilitychange', followMetrics);
-  document.addEventListener('nitido:tela', followMetrics);
   window.addEventListener('pagehide', () => clearTimeout(refreshTimer));
   window.addEventListener('pageshow', followMetrics);
   byId('smart-scan').addEventListener('click', smartScan);
