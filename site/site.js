@@ -1,7 +1,6 @@
 /** Draws the headline in the app's pixel lettering and runs the simulated console. */
 import { pixelText, textCells } from './pixel.js';
 import { createConsole, whenSeen } from './sim/console.js';
-import { still } from './sim/kit.js';
 
 for (const line of document.querySelectorAll('[data-px]')) {
   const content = line.textContent.trim();
@@ -60,11 +59,3 @@ tabs.forEach((tab, index) => {
     next.click();
   });
 });
-
-if (!still()) {
-  for (const section of [document.getElementById('como'), document.getElementById('fica')]) {
-    if (section.getBoundingClientRect().top < innerHeight) continue;
-    section.classList.add('waiting');
-    whenSeen(section, () => section.classList.remove('waiting'), 0.2);
-  }
-}

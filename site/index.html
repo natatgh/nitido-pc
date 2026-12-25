@@ -31,37 +31,35 @@
 <main id="conteudo">
   <section class="hero wrap" aria-labelledby="titulo">
     <div class="hero-text">
-      <p class="eyebrow">Limpeza com revisão para Windows</p>
       <h1 id="titulo" class="headline"><span data-px>Veja antes.</span> <span data-px>Limpe depois.</span></h1>
       <p class="lead">O Nítido PC mostra o que ocupa espaço no seu computador e só mexe no que você confirmar.</p>
       <p class="actions">
-        <a class="button action" href="#telas">Experimentar aqui</a>
+        <a class="button action" href="#telas">Experimentar na página</a>
         <a class="button line" href="https://github.com/natatgh/nitido-pc/releases">Baixar a Beta</a>
-        <a class="button line" href="#fica">O que ele não toca</a>
+        <a href="#fica">O que ele não toca</a>
       </p>
       <p class="note">Gratuito e de código aberto. Sem assinatura digital ainda: o Windows pode avisar antes de abrir.</p>
     </div>
     <figure class="hero-shot">
-      <a id="mini" href="#telas" aria-label="Experimentar a simulação do console">
-        <img src="telas/inicio.png" width="1770" height="1170" fetchpriority="high" alt="Tela inicial do Nítido PC: 189 MB para revisar em 23 arquivos, com o botão Limpar.">
+      <a id="mini" href="#telas" aria-label="Experimentar a simulação">
+        <img src="telas/inicio.png" width="1770" height="1170" fetchpriority="high" alt="Tela inicial do Nítido PC: 199,3 GB livres no disco e 189 MB para limpar, com o botão Limpar.">
       </a>
-      <figcaption>Console simulado com arquivos de demonstração. Toque para experimentar.</figcaption>
+      <figcaption>Simulação com arquivos inventados. Clique para experimentar.</figcaption>
     </figure>
   </section>
 
   <div class="wrap">
     <ul class="frieze" aria-label="Três regras do app">
-      <li><strong>7 dias</strong><span>parado, no mínimo, para um temporário entrar na limpeza</span></li>
-      <li><strong>1 cópia</strong><span>de cada arquivo repetido sempre fica no lugar</span></li>
-      <li><strong>0 telemetria</strong><span>sem conta, sem anúncio e sem servidor nosso</span></li>
+      <li><strong>Só o que está parado</strong><span>Um temporário entra na limpeza depois de 7 dias sem alterações.</span></li>
+      <li><strong>Uma cópia sempre fica</strong><span>De cada arquivo repetido, ao menos um continua no lugar.</span></li>
+      <li><strong>Sem telemetria</strong><span>Também não há conta, anúncio nem servidor nosso.</span></li>
     </ul>
   </div>
 
   <section id="como" class="chapter wrap split" aria-labelledby="como-titulo">
     <div class="chapter-head">
-      <p class="eyebrow">Como funciona</p>
-      <h2 id="como-titulo">Quatro paradas entre procurar e liberar.</h2>
-      <p>Cada uma espera por você.</p>
+      <h2 id="como-titulo">Como funciona</h2>
+      <p>Nada sai do lugar antes da sua confirmação.</p>
     </div>
     <ol class="path">
       <li><h3>Analisar</h3><p>A varredura só lê. Dá para cancelar, e o resultado parcial aparece marcado como parcial.</p></li>
@@ -74,23 +72,22 @@
   <section id="telas" class="chapter wrap" aria-labelledby="telas-titulo">
     <div class="chapter-head row">
       <div>
-        <p class="eyebrow">Simulação</p>
-        <h2 id="telas-titulo">Aperte Limpar sem medo.</h2>
-        <p>O console funciona aqui na página, com arquivos inventados. Nada é lido nem movido no seu computador.</p>
+        <h2 id="telas-titulo">Experimente aqui</h2>
+        <p>Uma simulação do app, com arquivos inventados. Nada é lido nem movido no seu computador.</p>
       </div>
-      <div class="channels" role="tablist" aria-label="Canais da simulação">
-        <button type="button" role="tab" id="aba-inicio" aria-controls="visor" aria-selected="true" data-shot="inicio"><i>00</i>Início</button>
-        <button type="button" role="tab" id="aba-limpeza" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="limpeza"><i>01</i>Limpeza</button>
-        <button type="button" role="tab" id="aba-mapa" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="mapa"><i>02</i>Mapa</button>
-        <button type="button" role="tab" id="aba-copias" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="copias"><i>03</i>Cópias</button>
+      <div class="channels" role="tablist" aria-label="Telas da simulação">
+        <button type="button" role="tab" id="aba-inicio" aria-controls="visor" aria-selected="true" data-shot="inicio">Início</button>
+        <button type="button" role="tab" id="aba-limpeza" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="limpeza">Limpeza</button>
+        <button type="button" role="tab" id="aba-mapa" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="mapa">Mapa</button>
+        <button type="button" role="tab" id="aba-copias" aria-controls="visor" aria-selected="false" tabindex="-1" data-shot="copias">Cópias</button>
       </div>
     </div>
     <div id="visor" class="screen" role="tabpanel" aria-labelledby="aba-inicio" tabindex="0">
       <div id="simulador">
-        <img src="telas/inicio.png" width="1770" height="1170" loading="lazy" alt="Tela Início: total para revisar, disco antes e depois e botão Limpar.">
+        <img src="telas/inicio.png" width="1770" height="1170" loading="lazy" alt="Tela Início: espaço livre no disco, o que pode sair e o botão Limpar.">
       </div>
       <div class="screen-foot">
-        <p id="visor-texto" aria-live="polite">Início: o total para revisar, o disco antes e depois e um botão só.</p>
+        <p id="visor-texto" aria-live="polite">Início: aperte Limpar, confirme e depois traga tudo de volta.</p>
         <p class="tour" hidden>
           <button id="assistir" class="button line" type="button">Assistir a uma limpeza</button>
           <button id="recomecar" class="button line" type="button">Recomeçar</button>
@@ -113,9 +110,8 @@
 
   <section id="fica" class="chapter wrap ledger-block" aria-labelledby="fica-titulo">
     <div class="chapter-head">
-      <p class="eyebrow">O que fica no lugar</p>
-      <h2 id="fica-titulo">Na dúvida, o arquivo não sai.</h2>
-      <p>E o motivo aparece na tela.</p>
+      <h2 id="fica-titulo">O que fica no lugar</h2>
+      <p>Quando um arquivo não sai, o app mostra o motivo.</p>
     </div>
     <div>
       <table class="ledger">
@@ -135,9 +131,7 @@
 
   <section id="aberto" class="chapter wrap" aria-labelledby="aberto-titulo">
     <div class="chapter-head">
-      <p class="eyebrow">Código aberto</p>
-      <h2 id="aberto-titulo">De graça, e dá para conferir.</h2>
-      <p>Quem mexe nos seus arquivos deve poder ser lido.</p>
+      <h2 id="aberto-titulo">Código aberto e gratuito</h2>
     </div>
     <table class="terms">
       <tbody>
@@ -151,14 +145,13 @@
 
   <section class="chapter wrap proof" aria-labelledby="estado-titulo">
     <div class="chapter-head">
-      <p class="eyebrow">Estado da Beta</p>
-      <h2 id="estado-titulo">O que já conferimos, e o que não.</h2>
+      <h2 id="estado-titulo">O que já foi testado</h2>
     </div>
     <div class="proof-columns">
       <div>
         <h3>Conferido</h3>
         <ul>
-          <li>202 testes automatizados passando na versão 0.5.0-beta.11</li>
+          <li>202 testes automatizados passando na versão 0.5.0-beta.12</li>
           <li>30 de 30 passos de instalar, abrir, atualizar, usar e remover, em pasta e registro isolados</li>
           <li>Limpeza e restauração com a Lixeira real e arquivos de teste</li>
         </ul>
@@ -176,8 +169,7 @@
 
   <section id="duvidas" class="chapter wrap split" aria-labelledby="duvidas-titulo">
     <div class="chapter-head">
-      <p class="eyebrow">Dúvidas</p>
-      <h2 id="duvidas-titulo">Antes de confiar um botão de limpar.</h2>
+      <h2 id="duvidas-titulo">Dúvidas</h2>
     </div>
     <div class="faq">
       <details><summary>Ele deixa o computador mais rápido?</summary><p>Não prometemos isso. O Nítido PC mostra e libera espaço; ganho de velocidade não foi medido.</p></details>
@@ -194,7 +186,6 @@
 <footer class="foot">
   <div class="wrap foot-row">
     <div>
-      <p class="eyebrow">Próximo passo</p>
       <p class="closing">Teste no seu computador e conte o que aconteceu.</p>
       <p class="links"><a href="https://github.com/natatgh/nitido-pc/releases">Baixar a Beta</a> <a href="https://github.com/natatgh/nitido-pc">Ver o código</a> <a href="https://github.com/natatgh/nitido-pc/issues">Relatar um problema</a></p>
     </div>

@@ -51,7 +51,7 @@ export function diskMap(app) {
       h('span', { className: 'sim-bar' }, bars[index])),
     inside ? null : app.button('Entrar', () => app.set('map', { folder: entry.name }), { className: 'sim-button', label: 'Entrar em ' + entry.name })));
 
-  return [app.title('Mapa de disco', 'Veja quais pastas ocupam mais. Aqui nada é movido nem apagado.'),
+  return [app.title('Mapa de disco', 'Veja quais pastas e arquivos ocupam mais. Aqui nada é movido nem apagado.'),
     h('div', { className: 'sim-panel sim-lens' },
       h('div', { className: 'sim-row sim-wide' },
         h('div', {}, h('strong', { textContent: inside ? 'Demonstração \\ ' + inside.name : 'Demonstração' }),
@@ -96,7 +96,7 @@ function group(app, entry) {
 
 export function duplicates(app) {
   const { copies } = app.get();
-  const title = app.title('Cópias', 'Arquivos idênticos, conferidos pelo conteúdo inteiro. Sempre fica ao menos um de cada.');
+  const title = app.title('Cópias', 'Arquivos com o conteúdo idêntico, mesmo que o nome seja outro. Um de cada sempre fica.');
   if (copies.phase === 'idle' || copies.phase === 'scanning' || copies.phase === 'moving') {
     const fill = h('i', { style: 'transform:scaleX(' + copies.progress + ')' });
     app.paint((state) => { fill.style.transform = 'scaleX(' + state.copies.progress + ')'; });
@@ -121,7 +121,7 @@ export function duplicates(app) {
   return [title, h('div', { className: 'sim-split' },
     h('ul', { className: 'sim-categories' }, ...groups.map((entry) => group(app, entry))),
     h('div', { className: 'sim-panel sim-pilot' },
-      h('p', { className: 'sim-eyebrow', textContent: 'Selecionado' }),
+      h('strong', { textContent: 'Selecionado' }),
       h('p', { className: 'sim-total', textContent: megas(size) }),
       h('p', { className: 'sim-meta', textContent: count(copies.marked.length, 'arquivo', 'arquivos') + '. Uma cópia sempre fica.' }),
       ...dock))];

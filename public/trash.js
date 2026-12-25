@@ -59,7 +59,7 @@ function group([batchId, items]) {
   button.addEventListener('click', async () => {
     button.disabled = true;
     status('trash-status', 'Restaurando…');
-    const outcome = await withTerminal('trash-status', 'RESTAURANDO',
+    const outcome = await withTerminal('trash-status', 'Restaurando',
       () => restoreAll(batchId, (message) => status('trash-status', message)));
     await loadTrash(restoreSummary(outcome), Boolean(outcome.failure || outcome.skipped.length || !outcome.historySaved));
   });
@@ -116,7 +116,7 @@ function lock() {
 
 async function purge() {
   lock();
-  const terminal = openTerminal('trash-status', 'APAGANDO EM DEFINITIVO');
+  const terminal = openTerminal('trash-status', 'Apagando em definitivo');
   const outcome = { deleted: 0, bytes: 0, failed: 0 };
   let message = '';
   try {
@@ -146,7 +146,7 @@ async function empty() {
   let message;
   let failed = false;
   try {
-    const result = await withTerminal('trash-status', 'ESVAZIANDO A LIXEIRA',
+    const result = await withTerminal('trash-status', 'Esvaziando a Lixeira',
       () => request('/api/trash/empty', { confirm: 'definitivo' }));
     message = 'Lixeira esvaziada: ' + bytes(result.bytes) + ' em ' + result.items + (result.items === 1 ? ' item.' : ' itens.') +
       (result.historySaved ? '' : ' O histórico não pôde ser atualizado.');

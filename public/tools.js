@@ -6,7 +6,7 @@ let timer = null;
 let terminal = null;
 
 function watch(busy) {
-  if (busy && !terminal) terminal = openTerminal('tools-status', 'MANUTENÇÃO', 'tools');
+  if (busy && !terminal) terminal = openTerminal('tools-status', 'Manutenção', 'tools');
   if (!busy && terminal) {
     terminal.close();
     terminal = null;

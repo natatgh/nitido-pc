@@ -90,7 +90,7 @@ export const measuring = (rootId) => (rootId === 'all' ? 'Medindo um disco por v
 
 const scan = () => work(measuring(byId('map-root').value), async () => {
   byId('map-result').hidden = true;
-  present(await withTerminal('map-status', 'MAPEANDO', () => request('/api/map/scan', { rootId: byId('map-root').value }), 'work', true));
+  present(await withTerminal('map-status', 'Mapeando', () => request('/api/map/scan', { rootId: byId('map-root').value }), 'work', true));
   let message = view.partial ? 'Mapa parcial: houve itens inacessíveis ou o limite foi atingido.' : 'Mapa concluído.';
   if (view.cancelled) message = 'Mapa cancelado: o resultado é parcial e mostra só o que foi medido até ali.';
   if (missingParts(view.parts)) message += ' ' + missingParts(view.parts) + '.';

@@ -1,19 +1,20 @@
 ---
 name: Nítido PC, página do produto
 colors:
-  fundo: "#ecebf4"
-  superficie: "#f8f7fd"
-  rebaixo: "#dfddeb"
-  tinta: "#17142b"
-  tinta-2: "#4d4872"
-  linha: "#bcb7d8"
-  acao: "#ffd166"
-  acao-texto: "#17142b"
-  ok: "#0d6b4c"
-  alerta: "#8a5a00"
-  dark-fundo: "#08070f"
-  dark-superficie: "#15132a"
-  dark-tinta: "#f3f1ff"
+  fundo: "#e9eceb"
+  superficie: "#f8f9f8"
+  carcaca: "#d5dad8"
+  tinta: "#17201e"
+  tinta-2: "#4b5854"
+  linha: "#c0c8c5"
+  petroleo: "#17626a"
+  acao: "#f4bd3a"
+  acao-texto: "#211800"
+  ok: "#17694a"
+  alerta: "#7a5200"
+  dark-fundo: "#171b1a"
+  dark-superficie: "#1f2423"
+  dark-tinta: "#edf1ef"
 ---
 
 # Design da página do produto
@@ -22,29 +23,31 @@ Feito com a skill `cara-propria`. Os tokens estão em `styles.css` e seguem os d
 
 ## Mundo
 
-- **Material:** o console de mão do app, pousado numa mesa. Cabeçalho, friso, canal selecionado e rodapé são a carcaça escura nos dois temas.
-- **Luz:** borda de 2–3px e sombra dura embaixo (tecla física). Sem sombra difusa, gradiente ou vidro.
-- **Ação:** o amarelo do botão Limpar. Um bloco amarelo cheio na página: **Ver as telas**.
-- **Voz:** título desenhado com a fonte de pixel do app (`pixel.js`, cópia de `public/pixel.js`); Segoe UI Variable no texto, porque o produto é para Windows; Cascadia Mono em rótulos e números. Nenhuma fonte é baixada.
+- **Material:** o console de mão do app. Dele ficam o visor escuro, a letra de pixel e as teclas que afundam. O resto é superfície lisa para ler.
+- **Luz:** linha de 1px. Só tecla tem sombra dura embaixo. Sem sombra difusa, brilho, gradiente ou vidro.
+- **Cor com função:** amarelo é o que pode sair e a ação que tira; petróleo é navegação e espaço ocupado; vermelho é o que não tem volta. Um botão amarelo por tela.
+- **Voz:** letra de pixel (`pixel.js`, cópia de `public/pixel.js`) só em título de tela, visor e botão principal; Segoe UI Variable no resto, porque o produto é para Windows; Cascadia Mono só em caminhos e registro. Nenhuma fonte é baixada.
 
 ## Capítulos
 
 | Capítulo | Função | Forma | Porquê |
 |---|---|---|---|
 | Abertura | fisgar | texto 5/12 e tela real 7/12 | a prova é a própria tela |
-| Friso | provar | uma faixa com três regras, mordendo a abertura | três regras medíveis, não benefícios |
-| Como funciona | explicar | escada descendente | é uma sequência |
-| Simulação | mostrar | console que funciona na página, com canais; capturas reais por link | experimentar convence mais que olhar |
+| Três regras | provar | uma linha dividida em três | regras que dá para conferir, não benefícios |
+| Como funciona | explicar | lista numerada | é uma sequência |
+| Simulação | mostrar | app que funciona na página, com quatro telas; capturas reais por link | experimentar convence mais que olhar |
 | O que fica no lugar | desarmar objeção | extrato situação → resultado | o medo é perder arquivo |
 | Código aberto | desarmar objeção | quadro pergunta → resposta | preço, licença e onde conferir |
 | Estado da Beta | ser honesto | duas colunas iguais | conferido e pendente pesam o mesmo |
-| Dúvidas e rodapé | desarmar e fechar | perguntas e carcaça | rima com o cabeçalho |
+| Dúvidas e rodapé | desarmar e fechar | perguntas e rodapé | mesma cor do cabeçalho |
 
 ## Regras
 
 - Capturas sempre da tela real, com arquivos fictícios. Nunca com dados de alguém.
 - A simulação (`sim/`) repete o comportamento e os textos do app: confirma antes de mover, separa movido de recuperado, deixa o arquivo em uso e uma cópia. Se o app mudar, ela muda junto.
-- Movimento: varredura e mapa uma vez ao aparecer, passos e extrato uma vez; nada em laço fora do mascote enquanto procura. Com movimento reduzido, tudo aparece pronto.
+- Movimento: varredura e mapa uma vez ao aparecer; nada em laço fora do mascote enquanto procura. Texto não entra animado. Com movimento reduzido, tudo aparece pronto.
+- Fica de fora, no app e na página: rótulo em maiúsculas espaçadas sobre título, número de modelo inventado, cartão dentro de cartão, borda lateral colorida, passo a passo em três cartões, título de efeito e barra que não mede nada.
+- Título diz o assunto da seção. Texto de tela diz o que a pessoa precisa saber para decidir, uma vez só.
 - Só número medido. Sem promessa de velocidade, depoimento ou logotipo inventado.
 - Gratuito e de código aberto: sem plano pago. O download aponta para a página de versões do repositório, com o aviso de que não há assinatura. Sem formulário, cookie ou medição de visitas.
 - `noindex` até a busca de marca e a abertura ao público.

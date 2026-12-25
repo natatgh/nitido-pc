@@ -1,11 +1,9 @@
 import { badge, byId, bytes, element, files, request, status, text } from './api-client.js';
-import { blocks } from './pixel.js';
 import { restoreAll, restoreSummary } from './restore.js';
 import { withTerminal } from './terminal.js';
 
 // Rows shown after a cleanup; the full list is on the Lixeira screen.
 const movedLimit = 200;
-const selectionBlocks = 24;
 // The server forgets a preview after 15 minutes.
 const previewAge = 14 * 60 * 1000;
 
@@ -43,9 +41,6 @@ function updateSelection() {
   const { count, size } = selection();
   text('selection-size', bytes(size));
   text('selection-count', files(count));
-  const all = plan ? total(plan.categories) : 0;
-  const lit = size && all ? Math.max(1, Math.round((size / all) * selectionBlocks)) : 0;
-  blocks(byId('selection-blocks'), selectionBlocks, (index) => (index < lit ? 'junk' : 'off'));
   document.dispatchEvent(new CustomEvent('nitido:selecao', { detail: { count, size } }));
   byId('review').hidden = false;
   byId('review').disabled = working || count === 0;
@@ -108,8 +103,8 @@ function categoryCard(category) {
   });
   let summary = category.available ? files(category.files) :
     'Não encontrada neste computador ou redirecionada.';
-  if (category.partial) summary += ' · leitura parcial';
-  if (category.truncated) summary += ' · marcada, vai inteira';
+  if (category.partial) summary += ', leitura parcial';
+  if (category.truncated) summary += '. Marcada, a área vai inteira';
   const card = element('article', { className: 'category' },
     element('label', { className: 'category-title' }, all,
       element('span', { className: 'category-name' }, element('strong', { textContent: category.label }),
@@ -142,14 +137,14 @@ export async function analyze(anchor = 'cleanup-status') {
   updateSelection();
   status('cleanup-status', 'Procurando arquivos que podem ser revisados…');
   try {
-    plan = await withTerminal(anchor, 'VARRENDO', () => request('/api/cleanup/preview', {}), 'work', true);
+    plan = await withTerminal(anchor, 'Varrendo', () => request('/api/cleanup/preview', {}), 'work', true);
     analyzedAt = Date.now();
     // A cancelled scan is only shown: the person marks what they want from the partial list.
     if (!plan.cancelled) markAll();
     const found = allItems();
     const count = plan.categories.reduce((value, category) => value + category.files, 0);
     text('found-size', bytes(total(plan.categories)));
-    let detail = files(count) + ' sem alterações há pelo menos ' + plan.minimumAgeDays + ' dias. Estimativa: nada foi movido.';
+    let detail = files(count) + ' sem alterações há pelo menos ' + plan.minimumAgeDays + ' dias. Nada foi movido ainda.';
     text('found-detail', detail);
     byId('categories').replaceChildren(...plan.categories.map(categoryCard));
     byId('plan').hidden = false;
@@ -251,7 +246,7 @@ async function restoreLast() {
   const button = byId('restore-batch');
   button.disabled = true;
   status('result-status', 'Restaurando…');
-  const outcome = await withTerminal('result-status', 'RESTAURANDO',
+  const outcome = await withTerminal('result-status', 'Restaurando',
     () => restoreAll(lastResult.batchId, (message) => status('result-status', message)));
   const known = !outcome.failure && outcome.historySaved && lastResult.historySaved;
   const complete = known && !outcome.skipped.length;
@@ -274,7 +269,7 @@ async function execute() {
   updateSelection();
   status('cleanup-status', 'Conferindo os arquivos e enviando para a Lixeira… Muitos arquivos podem levar alguns minutos.');
   try {
-    const result = await withTerminal('cleanup-status', 'ENVIANDO À LIXEIRA',
+    const result = await withTerminal('cleanup-status', 'Enviando à Lixeira',
       () => request('/api/cleanup/execute', { planId: plan.planId, itemIds, categoryIds }));
     plan = null;
     selected.clear();

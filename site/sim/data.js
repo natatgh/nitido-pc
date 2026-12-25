@@ -10,7 +10,7 @@ export const areas = Object.freeze([
 /** One file is open in another program, to show that it stays. */
 export const busy = Object.freeze({ area: 'temp', name: 'instalacao-09.tmp', size: 8 });
 
-export const disk = Object.freeze({ free: '199,3', total: '476,8', projected: '199,5', usedShare: 0.58 });
+export const disk = Object.freeze({ free: '199,3', total: '476,8' });
 
 export const folders = Object.freeze([
   { name: 'videos', size: 195, files: [['aniversario-2023.mp4', 96], ['gravacao-de-tela.mp4', 58], ['viagem-praia.mp4', 41]] },

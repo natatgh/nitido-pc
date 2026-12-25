@@ -86,7 +86,7 @@ async function install(automatic) {
   byId('version-notice-actions').replaceChildren();
   let started = false;
   try {
-    const result = await withTerminal('version-status', 'ATUALIZANDO NÍTIDO PC',
+    const result = await withTerminal('version-status', 'Atualizando o Nítido PC',
       () => request('/api/version/install', { automatic }), 'update');
     started = result.started;
     status('version-status', 'Pacote conferido. Instalando a versão ' + result.version + ' e reabrindo o app…');
@@ -152,11 +152,10 @@ function noteList(entry, several) {
     element('h3', { textContent: 'Faça isto após a atualização' }),
     element('ul', {}, ...entry.after.map(line)))] : [];
   return [
-    ...(several ? [element('p', { className: 'eyebrow', textContent: 'Versão ' + entry.version })] : []),
+    ...(several ? [element('h3', { textContent: 'Versão ' + entry.version })] : []),
     ...after,
     ...entry.sections.flatMap((section) => [
-      element('h3', { className: 'news-section' }, section.title,
-        element('span', { className: 'badge-state', textContent: String(section.items.length) })),
+      element('h3', { textContent: section.title }),
       element('ul', {}, ...section.items.map(line)),
     ]),
   ];
