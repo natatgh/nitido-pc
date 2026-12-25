@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#d5dad8" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#101312" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#dfddeb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1c1a2e" media="(prefers-color-scheme: dark)">
   <title>Nítido PC</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
@@ -101,14 +101,6 @@
           <summary>Conquistas: <span id="trophy-count">0 de 4</span><span id="trophy-score" class="file-meta">Nada na Lixeira pelo Nítido PC ainda.</span></summary>
           <ul id="trophies" class="trophies"></ul>
         </details>
-        <div class="home-foot">
-          <div class="meters" role="group" aria-label="Uso agora">
-            <span><b>Processador</b><svg id="cpu-meter" class="hbar" aria-hidden="true"></svg><strong id="cpu-value"></strong></span>
-            <span><b>Memória</b><svg id="memory-meter" class="hbar" aria-hidden="true"></svg><strong id="memory-value"></strong></span>
-            <span title="Tempo em atividade do disco físico mais ocupado. Não é o espaço usado."><b>Atividade do disco</b><svg id="disk-meter" class="hbar" aria-hidden="true"></svg><strong id="disk-value"></strong></span>
-          </div>
-          <p class="status" id="diagnostics-status" aria-live="off"></p>
-        </div>
       </section>
 
       <section id="limpeza" class="view" aria-labelledby="cleanup-title" hidden>
@@ -450,6 +442,14 @@
       </section>
     </main>
   </div>
+  <footer class="footer">
+    <div class="meters" role="group" aria-label="Uso agora">
+      <span><b>Processador</b><svg id="cpu-meter" class="hbar" aria-hidden="true"></svg><strong id="cpu-value"></strong></span>
+      <span><b>Memória</b><svg id="memory-meter" class="hbar" aria-hidden="true"></svg><strong id="memory-value"></strong></span>
+      <span title="Tempo em atividade do disco físico mais ocupado. Não é o espaço usado."><b>Atividade do disco</b><svg id="disk-meter" class="hbar" aria-hidden="true"></svg><strong id="disk-value"></strong></span>
+    </div>
+    <p class="status" id="diagnostics-status" aria-live="off"></p>
+  </footer>
   <div id="news" class="news" role="dialog" aria-modal="true" aria-labelledby="news-title" hidden>
     <div class="panel news-box">
       <button id="news-close" class="button news-x" type="button" aria-label="Fechar">×</button>
