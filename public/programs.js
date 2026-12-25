@@ -10,7 +10,7 @@ let asking = null;
 let terminal = null;
 
 function watch() {
-  if (busy && !terminal) terminal = openTerminal('programs-status', 'DESINSTALANDO', 'programs');
+  if (busy && !terminal) terminal = openTerminal('programs-status', 'Desinstalando', 'programs');
   if (!busy && terminal) {
     terminal.close();
     terminal = null;

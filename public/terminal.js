@@ -43,7 +43,7 @@ export function openTerminal(anchorId, title, channel = 'work', cancellable = fa
     });
   }
   const box = element('div', { className: 'terminal' },
-    element('div', { className: 'terminal-bar' }, element('strong', { textContent: 'NT-01 · ' + title }), element('span', {}, stop, ' ', time)),
+    element('div', { className: 'terminal-bar' }, element('strong', { textContent: title }), element('span', {}, stop, ' ', time)),
     list, totals);
   box.dataset.channel = channel;
   anchor.after(box);

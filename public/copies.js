@@ -1,5 +1,4 @@
 import { byId, bytes, element, files, request, status, text } from './api-client.js';
-import { blocks } from './pixel.js';
 import { withTerminal } from './terminal.js';
 
 let scanId = null;
@@ -15,9 +14,6 @@ function update() {
   const size = sizes.reduce((total, value) => total + value, 0);
   text('copies-size', bytes(size));
   text('copies-count', files(sizes.length));
-  const extra = groups.reduce((total, group) => total + group.bytes * (group.files.length + group.omittedFiles - 1), 0);
-  const lit = size && extra ? Math.max(1, Math.round((size / extra) * 24)) : 0;
-  blocks(byId('copies-blocks'), 24, (index) => (index < lit ? 'junk' : 'off'));
   byId('copies-review').hidden = false;
   byId('copies-review').disabled = working || sizes.length === 0;
   byId('copies-all').disabled = working;
@@ -96,7 +92,7 @@ const search = () => run('Mapeando e comparando o conteúdo. Pode levar cerca de
   selected.clear();
   byId('copies-result').hidden = true;
   byId('copies-outcome').hidden = true;
-  const result = await withTerminal('copies-status', 'PROCURANDO CÓPIAS', async (terminal) => {
+  const result = await withTerminal('copies-status', 'Procurando cópias', async (terminal) => {
     const map = await request('/api/map/scan', { rootId: byId('copies-root').value });
     scanId = map.scanId;
     // Cancelled while still listing: comparing is not started.
@@ -119,7 +115,7 @@ const search = () => run('Mapeando e comparando o conteúdo. Pode levar cerca de
 const send = () => {
   const itemIds = [...selected];
   return run('Conferindo o conteúdo de novo e enviando para a Lixeira…', async () => {
-    const result = await withTerminal('copies-status', 'ENVIANDO À LIXEIRA', () => request('/api/map/remove', { scanId, itemIds }));
+    const result = await withTerminal('copies-status', 'Enviando à Lixeira', () => request('/api/map/remove', { scanId, itemIds }));
     groups = [];
     selected.clear();
     byId('copies-result').hidden = true;

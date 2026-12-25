@@ -1,8 +1,6 @@
 import { byId, bytes, element, files, request, status, text } from './api-client.js';
-import { blocks } from './pixel.js';
 import { withTerminal } from './terminal.js';
 
-const selectionBlocks = 24;
 let scan = null;
 let working = false;
 const selected = new Set();
@@ -15,8 +13,6 @@ function update() {
   const size = total(items);
   text('rest-selected', bytes(size));
   text('rest-count', items.length === 1 ? '1 pasta' : items.length + ' pastas');
-  const lit = size ? Math.max(1, Math.round((size / total(scan.folders)) * selectionBlocks)) : 0;
-  blocks(byId('rest-blocks'), selectionBlocks, (index) => (index < lit ? 'junk' : 'off'));
   byId('rest-review').hidden = false;
   byId('rest-review').disabled = working || items.length === 0;
   byId('rest-confirm').hidden = true;
@@ -47,7 +43,7 @@ async function search() {
   byId('rest-outcome').hidden = true;
   status('rest-status', 'Comparando as pastas com os programas instalados. Pode levar um minuto…');
   try {
-    scan = await withTerminal('rest-status', 'PROCURANDO RESTOS',
+    scan = await withTerminal('rest-status', 'Procurando restos',
       () => request('/api/leftovers/find', { days: Number(byId('rest-age').value) }), 'work', true);
     selected.clear();
     working = false;
@@ -71,7 +67,7 @@ async function send() {
   update();
   status('rest-status', 'Conferindo e enviando para a Lixeira…');
   try {
-    const result = await withTerminal('rest-status', 'ENVIANDO À LIXEIRA',
+    const result = await withTerminal('rest-status', 'Enviando à Lixeira',
       () => request('/api/leftovers/remove', { scanId: scan.scanId, folderIds }));
     byId('rest-result').hidden = true;
     text('rest-outcome-text', files(result.moved) + ' (' + bytes(result.movedBytes) + ') enviados à Lixeira.' +

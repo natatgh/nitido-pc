@@ -4,6 +4,27 @@
  */
 export const notes = Object.freeze([
   {
+    version: '0.5.0-beta.12',
+    date: '2026-12-25',
+    after: [],
+    sections: [{
+      title: 'Novidades e melhorias',
+      items: [
+        { title: 'Claro ou escuro', text: 'O app segue o tema do Windows. O amarelo marca o que pode sair e a ação principal; o vermelho, o que não tem volta.' },
+        { title: 'Início mais direta', text: 'Um visor mostra o espaço livre no disco do Windows. Ao lado, um botão só indica o próximo passo: Varrer, Limpar ou abrir a Lixeira. As etapas, a alternância Antes/Depois e o botão Atualizar medidas saíram.' },
+        { title: 'Telas com menos texto', text: 'Cada tela explica o que faz em um parágrafo curto, no lugar do passo a passo. As listas usam linhas simples.' },
+        { title: 'Janela estreita', text: 'O menu vira uma linha que desliza para o lado e mantém à vista a tela aberta.' },
+        { title: 'Ícone novo', text: 'O ícone do programa usa as mesmas cores do app.' },
+      ],
+    }, {
+      title: 'Correções',
+      items: [
+        { title: 'Novidades em janela baixa', text: 'O botão Entendi continua visível quando a lista de novidades é longa.' },
+        { title: 'Falha ao ler o disco', text: 'O visor avisa que o disco está indisponível, em vez de continuar em “Lendo o disco”.' },
+      ],
+    }],
+  },
+  {
     version: '0.5.0-beta.11',
     date: '2026-12-06',
     after: [],

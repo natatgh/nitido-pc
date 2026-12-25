@@ -89,7 +89,7 @@ const svg = (tag, attributes = {}) => {
 };
 
 /** Solid cells overlap a little to avoid seams; blocky ones keep a visible gap, like an LED panel. */
-const squares = (cells, size = 0.9) => cells
+const squares = (cells, size) => cells
   .map(([x, y]) => 'M' + x + ' ' + y + 'h' + size + 'v' + size + 'h-' + size + 'z').join('');
 
 /** A drawing from rows of characters; each character becomes a CSS class "c-x". */
@@ -102,7 +102,7 @@ export function sprite(rows, className) {
     layers.get(char).push([x, y]);
   }));
   for (const [char, cells] of layers) {
-    root.append(svg('path', { d: squares(cells), class: 'c-' + (char === '#' ? 'v' : char) }));
+    root.append(svg('path', { d: squares(cells, 1.02), class: 'c-' + (char === '#' ? 'v' : char) }));
   }
   return root;
 }

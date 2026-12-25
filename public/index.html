@@ -3,7 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#100f1c">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#d5dad8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#101312" media="(prefers-color-scheme: dark)">
   <title>Nítido PC</title>
   <link rel="stylesheet" href="/styles.css">
   <script type="module" src="/app.js"></script>
@@ -11,7 +13,7 @@
 <body>
   <a href="#conteudo" class="skip">Ir ao conteúdo</a>
   <div class="console">
-  <div class="plate" aria-hidden="true"><span>NÍTIDO PC · NT-01 · CONSOLE DE LIMPEZA</span><span>FEITO NO BRASIL</span></div>
+  <div class="plate" aria-hidden="true"><span>Nítido PC</span></div>
   <div class="shell">
     <header class="sidebar">
       <a class="brand" href="#inicio"><span class="brand-mark" data-sprite="mascot"></span>Nítido PC <small>Beta</small></a>
@@ -39,82 +41,71 @@
           <a href="#ferramentas" data-icon="ferramentas">Ferramentas</a>
         </div>
       </nav>
-      <p class="sidebar-note"><span aria-hidden="true"></span> Funciona só neste computador</p>
     </header>
 
     <main id="conteudo" tabindex="-1">
       <section id="inicio" class="view" aria-labelledby="home-title">
-        <div class="page-heading">
-          <div><h1 id="home-title" data-pixel>Início</h1></div>
-          <button id="refresh" class="button" type="button">Atualizar medidas</button>
-        </div>
+        <h1 id="home-title" class="sr">Início</h1>
         <article id="version-notice" class="panel version-notice" aria-label="Versão do Nítido PC" hidden>
           <p id="version-notice-text" role="status"></p>
           <div id="version-notice-actions" class="controls"></div>
         </article>
         <div class="hero">
-          <article class="panel screen">
-            <div class="screen-head">
-              <p class="eyebrow">Para revisar</p>
-              <ol id="quest" class="quest" aria-label="Etapas da limpeza">
-                <li data-step="1">Varrer</li><li data-step="2"><a href="#limpeza">Revisar</a></li><li data-step="3"><a href="#lixeira">Enviar à Lixeira</a></li>
-              </ol>
+          <article class="display" aria-labelledby="disk-title">
+            <div>
+              <h2 id="disk-title">Livre no disco do Windows</h2>
+              <div class="readout"><strong id="disk-free" class="digits"></strong><span id="disk-unit" class="unit"></span></div>
             </div>
-            <div class="readout"><strong id="home-found" class="digits"></strong><span id="home-unit" class="unit"></span></div>
-            <p id="home-detail">Faça uma varredura para medir.</p>
-            <p id="home-impact" class="notice" hidden></p>
-            <svg id="home-blocks" class="strip" aria-hidden="true"></svg>
-            <ul id="home-categories" class="tiles"></ul>
-          </article>
-          <article class="panel pilot">
-            <div class="buddy"><p id="buddy-line" class="bubble">Oi! Estou procurando as sobras.</p><span id="buddy"></span></div>
-            <p id="home-selected" class="total" hidden></p>
-            <button id="home-clean" class="arcade go" type="button" data-pixel hidden>Limpar</button>
-            <div class="pilot-more">
-              <a id="home-review" class="button secondary" href="#limpeza" hidden>Escolher itens</a>
-              <button id="smart-scan" class="arcade" type="button" data-pixel>Varrer</button>
-              <a id="home-bin" class="button primary big" href="#lixeira" hidden>Esvaziar a Lixeira para recuperar o espaço</a>
+            <div>
+              <svg id="disk-blocks" class="strip" role="img"></svg>
+              <p class="legend"><span class="k-used">Ocupado</span><span class="k-junk">Pode sair</span><span>Livre</span></p>
             </div>
-            <p id="home-status" class="status" role="status"></p>
-          </article>
-        </div>
-        <div class="deck">
-          <article class="panel health" aria-label="Saúde do PC">
-           <div class="health-disk">
             <div id="home-state" class="state" data-level="">
               <strong id="state-title">Lendo o disco…</strong>
               <span id="state-detail"></span>
             </div>
-            <div class="result-heading">
-              <div><p class="eyebrow">Disco do Windows</p><p id="disk-detail">Consultando…</p></div>
-              <div class="toggle" role="group" aria-label="Visão do disco">
-                <button id="disk-before-button" type="button" aria-pressed="true">Antes</button>
-                <button id="disk-after-button" type="button" aria-pressed="false" disabled>Depois</button>
-              </div>
+          </article>
+          <article class="panel pilot" aria-label="Limpeza">
+            <div class="buddy"><span id="buddy"></span><p id="buddy-line" class="bubble">Procurando arquivos que podem sair.</p></div>
+            <div id="home-review-total" class="review" hidden>
+              <strong id="home-found"></strong>
+              <p id="home-detail" class="file-meta"></p>
             </div>
-            <svg id="disk-blocks" class="strip tall-strip" role="img"></svg>
-            <p class="legend"><span class="k-used">Ocupado</span><span class="k-junk">Para revisar</span><span class="k-free">Livre</span></p>
-            <p id="disk-forecast" class="file-meta">A projeção aparece depois da varredura.</p>
-            <ul id="drives-list" class="drives" aria-label="Outros discos"></ul>
-            <p id="drives-detail" class="file-meta">Procurando outros discos conectados…</p>
+            <button id="home-clean" class="arcade" type="button" data-pixel hidden>Limpar</button>
+            <div class="pilot-more">
+              <a id="home-review" class="button" href="#limpeza" hidden>Escolher itens</a>
+              <a id="home-bin" class="button primary big" href="#lixeira" hidden>Abrir a Lixeira para recuperar o espaço</a>
+              <button id="smart-scan" class="arcade" type="button" data-pixel>Varrer</button>
+            </div>
+            <p id="home-status" class="status" role="status"></p>
+          </article>
+        </div>
+        <div class="pair">
+          <article class="panel" aria-labelledby="found-title">
+            <h2 id="found-title">O que pode sair</h2>
+            <p id="home-empty" class="file-meta">A lista aparece quando a varredura terminar.</p>
+            <ul id="home-categories" class="tiles"></ul>
+            <p id="home-impact" class="notice" hidden></p>
+          </article>
+          <article class="panel" aria-labelledby="drives-title">
+            <h2 id="drives-title">Outros discos</h2>
+            <ul id="drives-list" class="drives"></ul>
+            <p id="drives-detail" class="file-meta">Procurando outros discos…</p>
             <div class="controls">
-              <a class="button secondary" href="#mapa" data-map-root="all">Mapa de todos os discos</a>
-              <a class="button secondary" href="#grandes" data-big-root="all">Grandes em todos os discos</a>
-              <button id="drives-refresh" class="button secondary" type="button" hidden>Procurar discos de novo</button>
+              <a class="button" href="#mapa" data-map-root="all">Mapear todos</a>
+              <button id="drives-refresh" class="button" type="button" hidden>Procurar de novo</button>
             </div>
-           </div>
           </article>
         </div>
         <details class="panel trophy-box">
-          <summary><span class="eyebrow">Conquistas</span><span id="trophy-count" class="trophy-count">0 de 4</span><span id="trophy-score" class="file-meta">Nada na Lixeira pelo Nítido PC ainda.</span></summary>
+          <summary>Conquistas: <span id="trophy-count">0 de 4</span><span id="trophy-score" class="file-meta">Nada na Lixeira pelo Nítido PC ainda.</span></summary>
           <ul id="trophies" class="trophies"></ul>
         </details>
         <div class="home-foot">
-          <p id="system-detail" class="file-meta"></p>
-          <div class="meters" role="group" aria-label="Uso ao vivo de CPU, memória e atividade dos discos">
-            <span><b>CPU</b><svg id="cpu-meter" class="hbar" aria-hidden="true"></svg><strong id="cpu-value"></strong></span>
-            <span><b>Mem</b><svg id="memory-meter" class="hbar" aria-hidden="true"></svg><strong id="memory-value"></strong></span>
-            <span title="Tempo ativo do disco físico mais ocupado. O espaço ocupado aparece na barra do disco."><b>Disco</b><svg id="disk-meter" class="hbar" aria-hidden="true"></svg><strong id="disk-value"></strong></span>
+          <div class="meters" role="group" aria-label="Uso agora">
+            <span><b>Processador</b><svg id="cpu-meter" class="hbar" aria-hidden="true"></svg><strong id="cpu-value"></strong></span>
+            <span><b>Memória</b><svg id="memory-meter" class="hbar" aria-hidden="true"></svg><strong id="memory-value"></strong></span>
+            <span title="Tempo em atividade do disco físico mais ocupado. Não é o espaço usado."><b>Atividade do disco</b><svg id="disk-meter" class="hbar" aria-hidden="true"></svg><strong id="disk-value"></strong></span>
           </div>
           <p class="status" id="diagnostics-status" aria-live="off"></p>
         </div>
@@ -122,8 +113,8 @@
 
       <section id="limpeza" class="view" aria-labelledby="cleanup-title" hidden>
         <div class="page-heading">
-          <div><h1 id="cleanup-title" data-pixel>Limpeza</h1><p>Já vem marcado. Desmarque o que quiser manter e aperte Limpar.</p></div>
-          <button id="analyze" class="button secondary" type="button">Analisar de novo</button>
+          <div><h1 id="cleanup-title" data-pixel>Limpeza</h1><p>Arquivos temporários e caches parados há dias. Tudo vem marcado: desmarque o que quiser manter.</p></div>
+          <button id="analyze" class="button" type="button">Analisar de novo</button>
         </div>
         <p id="cleanup-status" class="status" role="status"></p>
         <div id="plan" class="channel" hidden>
@@ -132,15 +123,14 @@
             <div id="categories" class="categories"></div>
           </div>
           <aside class="panel dock">
-            <p class="eyebrow">Selecionado</p>
+            <h2>Selecionado</h2>
             <p class="total"><strong id="selection-size"></strong> <span id="selection-count"></span></p>
-            <svg id="selection-blocks" class="strip" aria-hidden="true"></svg>
-            <p class="file-meta">Destino: Lixeira. Dá para restaurar.</p>
+            <p class="file-meta">Vai para a Lixeira e dá para restaurar.</p>
             <button id="review" class="arcade" type="button" data-pixel disabled>Limpar</button>
             <div id="confirm" class="confirm" role="group" aria-labelledby="confirm-text" hidden>
               <p id="confirm-text"></p>
               <button id="confirm-yes" class="button primary big" type="button">Enviar para a Lixeira</button>
-              <button id="confirm-no" class="button secondary" type="button">Voltar</button>
+              <button id="confirm-no" class="button" type="button">Voltar</button>
             </div>
           </aside>
         </div>
@@ -171,7 +161,7 @@
       </section>
 
       <section id="mapa" class="view" aria-labelledby="map-title" hidden>
-        <div class="page-heading"><div><h1 id="map-title" data-pixel>Mapa de disco</h1><p>Escolha Todos os discos ou uma unidade no campo Área e clique em Mapear. No disco do Windows entra o perfil; nos outros, a unidade inteira. Aqui nada é movido nem apagado.</p></div></div>
+        <div class="page-heading"><div><h1 id="map-title" data-pixel>Mapa de disco</h1><p>Veja quais pastas e arquivos ocupam mais. Aqui nada é movido nem apagado.</p></div></div>
         <div class="controls">
           <label for="map-root">Área</label>
           <select id="map-root" data-areas data-all></select>
@@ -181,7 +171,7 @@
         <article id="map-result" class="panel lens" hidden>
           <div class="result-heading">
             <div><h2 id="map-path" class="file-name"></h2><p id="map-total"></p></div>
-            <button id="map-up" class="button secondary" type="button">Voltar um nível</button>
+            <button id="map-up" class="button" type="button">Voltar um nível</button>
           </div>
           <div class="orbit"><svg id="map-ring" class="ring" aria-hidden="true"></svg><div class="core"><strong id="map-core"></strong><span id="map-unit"></span></div></div>
           <div class="lens-list">
@@ -189,20 +179,16 @@
           <div id="map-files-wrap"><h3>Maiores arquivos nesta pasta</h3><ul id="map-files" class="file-list outcome"></ul></div>
           </div>
         </article>
-        <article id="map-intro" class="panel intro">
-          <h2>Veja o que ocupa o seu disco</h2>
-          <p class="file-meta">Desenha as maiores pastas e arquivos. Aqui nada é movido nem apagado.</p>
-          <ol class="how"><li><b>1</b><span>Escolha a área e aperte Mapear.</span></li><li><b>2</b><span>Clique numa fatia ou numa pasta para entrar nela.</span></li><li><b>3</b><span>Abra o local no Explorador para decidir o que fazer.</span></li></ol>
-        </article>
+        <p id="map-intro" class="intro">Do disco do Windows entra só a sua pasta de usuário; dos outros, a unidade inteira. Leva de segundos a quatro minutos, conforme o tamanho.</p>
         <details class="panel">
-          <summary>Análise rápida de temporários e Downloads, com exportação</summary>
+          <summary>Medir só temporários ou Downloads e exportar</summary>
           <div class="controls">
-            <button class="button secondary" data-area="temp" type="button">Analisar temporários</button>
-            <button class="button secondary" data-area="downloads" type="button">Analisar Downloads</button>
+            <button class="button" data-area="temp" type="button">Analisar temporários</button>
+            <button class="button" data-area="downloads" type="button">Analisar Downloads</button>
           </div>
           <p id="scan-status" class="status" role="status"></p>
           <div id="scan-result" hidden>
-            <div class="result-heading"><div><h3 id="result-title"></h3><p id="result-detail"></p></div><button id="export" class="button secondary" type="button">Exportar análise</button></div>
+            <div class="result-heading"><div><h3 id="result-title"></h3><p id="result-detail"></p></div><button id="export" class="button" type="button">Exportar análise</button></div>
             <p id="candidate-detail" class="notice" hidden></p>
             <div id="largest-wrap" class="table-wrap" hidden>
               <table><caption>Maiores arquivos encontrados</caption><thead><tr><th scope="col">Caminho na pasta</th><th scope="col">Tamanho</th></tr></thead><tbody id="largest"></tbody></table>
@@ -212,7 +198,7 @@
       </section>
 
       <section id="copias" class="view" aria-labelledby="copies-title" hidden>
-        <div class="page-heading"><div><h1 id="copies-title" data-pixel>Cópias</h1><p>Arquivos idênticos, conferidos pelo conteúdo inteiro. Sempre fica ao menos um de cada.</p></div></div>
+        <div class="page-heading"><div><h1 id="copies-title" data-pixel>Cópias</h1><p>Arquivos com o conteúdo idêntico, mesmo que o nome seja outro. Um de cada sempre fica.</p></div></div>
         <div class="controls">
           <label for="copies-root">Área</label>
           <select id="copies-root" data-areas></select>
@@ -224,25 +210,20 @@
           <div class="channel">
             <ul id="copies-groups" class="groups channel-list"></ul>
             <aside id="copies-selection" class="panel dock">
-              <p class="eyebrow">Selecionado</p>
+              <h2>Selecionado</h2>
               <p class="total"><strong id="copies-size"></strong> <span id="copies-count"></span></p>
-              <svg id="copies-blocks" class="strip" aria-hidden="true"></svg>
-              <button id="copies-all" class="button secondary" type="button">Marcar todos os excedentes</button>
-              <p class="file-meta">Destino: Lixeira. Uma cópia sempre fica.</p>
+              <button id="copies-all" class="button" type="button">Marcar todos os excedentes</button>
+              <p class="file-meta">Vai para a Lixeira. Uma cópia de cada sempre fica.</p>
               <button id="copies-review" class="arcade" type="button" data-pixel disabled>Remover</button>
               <div id="copies-confirm" class="confirm" role="group" aria-labelledby="copies-confirm-text" hidden>
                 <p id="copies-confirm-text"></p>
                 <button id="copies-yes" class="button primary big" type="button">Enviar para a Lixeira</button>
-                <button id="copies-no" class="button secondary" type="button">Voltar</button>
+                <button id="copies-no" class="button" type="button">Voltar</button>
               </div>
             </aside>
           </div>
         </div>
-        <article id="copies-intro" class="panel intro">
-          <h2>Ache arquivos repetidos</h2>
-          <p class="file-meta">Compara o conteúdo inteiro dos arquivos, não só o nome. Sempre fica ao menos uma cópia de cada.</p>
-          <ol class="how"><li><b>1</b><span>Escolha a área e aperte Procurar cópias.</span></li><li><b>2</b><span>Revise os grupos e marque as cópias que sobram.</span></li><li><b>3</b><span>Confirme: as cópias vão para a Lixeira e dá para restaurar.</span></li></ol>
-        </article>
+        <p id="copies-intro" class="intro">São comparados arquivos a partir de 1 MB. Pastas do OneDrive e do AppData ficam de fora.</p>
         <article id="copies-outcome" class="panel" hidden>
           <h2>Resultado</h2><p id="copies-outcome-text"></p>
           <p><a href="#lixeira">Ver e restaurar na tela Lixeira</a></p>
@@ -251,7 +232,7 @@
       </section>
 
       <section id="grandes" class="view" aria-labelledby="big-title" hidden>
-        <div class="page-heading"><div><h1 id="big-title" data-pixel>Grandes e antigos</h1><p>Procure em Todos os discos ou escolha uma unidade no campo Área. Seus arquivos que mais ocupam e estão parados. Nada vem marcado.</p></div></div>
+        <div class="page-heading"><div><h1 id="big-title" data-pixel>Grandes e antigos</h1><p>Os arquivos que mais ocupam e que ninguém altera há tempos. Nada vem marcado.</p></div></div>
         <div class="controls">
           <label for="big-root">Área</label>
           <select id="big-root" data-areas data-all></select>
@@ -273,24 +254,19 @@
           <div class="channel">
             <ul id="big-items" class="file-list outcome tall panel channel-list"></ul>
             <aside id="big-selection" class="panel dock">
-              <p class="eyebrow">Selecionado</p>
+              <h2>Selecionado</h2>
               <p class="total"><strong id="big-selected"></strong> <span id="big-count"></span></p>
-              <svg id="big-blocks" class="strip" aria-hidden="true"></svg>
-              <p class="file-meta">Destino: Lixeira. Dá para restaurar.</p>
+              <p class="file-meta">Vai para a Lixeira e dá para restaurar.</p>
               <button id="big-review" class="arcade" type="button" data-pixel disabled>Remover</button>
               <div id="big-confirm" class="confirm" role="group" aria-labelledby="big-confirm-text" hidden>
                 <p id="big-confirm-text"></p>
                 <button id="big-yes" class="button primary big" type="button">Enviar para a Lixeira</button>
-                <button id="big-no" class="button secondary" type="button">Voltar</button>
+                <button id="big-no" class="button" type="button">Voltar</button>
               </div>
             </aside>
           </div>
         </div>
-        <article id="big-intro" class="panel intro">
-          <h2>Ache o que mais pesa</h2>
-          <p class="file-meta">Lista os seus arquivos grandes e parados nos discos. Pode levar de alguns segundos a alguns minutos.</p>
-          <ol class="how"><li><b>1</b><span>Ajuste o tamanho e o tempo parado e aperte Procurar.</span></li><li><b>2</b><span>Marque só o que você quer tirar. Nada vem marcado.</span></li><li><b>3</b><span>Confirme: tudo vai para a Lixeira e dá para restaurar.</span></li></ol>
-        </article>
+        <p id="big-intro" class="intro">Pastas de programas, jogos, OneDrive e AppData ficam de fora. Com todos os discos, a busca pode levar até quatro minutos.</p>
         <article id="big-outcome" class="panel" hidden>
           <h2>Resultado</h2><p id="big-outcome-text"></p>
           <p><a href="#lixeira">Ver e restaurar na tela Lixeira</a></p>
@@ -300,41 +276,36 @@
 
       <section id="atualizacoes" class="view" aria-labelledby="updates-title" hidden>
         <div class="page-heading">
-          <div><h1 id="updates-title" data-pixel>Atualizar</h1><p>Programas com versão nova, atualizados daqui pelo winget do Windows.</p></div>
+          <div><h1 id="updates-title" data-pixel>Atualizar</h1><p>Programas com versão nova, encontrados e instalados pelo winget do Windows.</p></div>
           <button id="updates-check" class="button primary" type="button">Procurar atualizações</button>
         </div>
         <p id="updates-status" class="status" role="status"></p>
         <div id="updates-result" class="result-stack" hidden>
          <div class="list-bar">
-          <button id="updates-all" class="button secondary" type="button">Marcar todos</button>
+          <button id="updates-all" class="button" type="button">Marcar todos</button>
           <span id="updates-bar-count" class="file-meta"></span>
          </div>
          <div class="channel">
           <ul id="updates-items" class="file-list outcome tall panel channel-list"></ul>
           <aside class="panel dock">
-            <p class="eyebrow">Selecionado</p>
+            <h2>Selecionado</h2>
             <p class="total"><strong id="updates-selected"></strong> <span id="updates-count"></span></p>
-            <svg id="updates-blocks" class="strip" aria-hidden="true"></svg>
             <button id="updates-review" class="arcade" type="button" data-pixel disabled>Atualizar</button>
             <div id="updates-confirm" class="confirm" role="group" aria-labelledby="updates-confirm-text" hidden>
               <p id="updates-confirm-text"></p>
               <button id="updates-yes" class="button primary big" type="button">Sim, atualizar</button>
-              <button id="updates-no" class="button secondary" type="button">Voltar</button>
+              <button id="updates-no" class="button" type="button">Voltar</button>
             </div>
           </aside>
          </div>
         </div>
-        <article id="updates-intro" class="panel intro">
-          <h2>Atualize sem abrir cada programa</h2>
-          <p class="file-meta">Usa o winget do Windows para achar programas com versão nova e atualizá-los daqui.</p>
-          <ol class="how"><li><b>1</b><span>Aperte Procurar atualizações.</span></li><li><b>2</b><span>Marque os programas que quer atualizar.</span></li><li><b>3</b><span>Confirme: eles são atualizados um por vez.</span></li></ol>
-        </article>
+        <p id="updates-intro" class="intro">A consulta ao winget pode levar um minuto. Programas que ele não conhece não aparecem aqui.</p>
       </section>
 
       <section id="programas" class="view" aria-labelledby="programs-title" hidden>
         <div class="page-heading">
-          <div><h1 id="programs-title" data-pixel>Desinstalar</h1><p>Seus programas, do maior para o menor. Cada um sai pelo próprio desinstalador, aberto daqui.</p></div>
-          <button id="programs-refresh" class="button secondary" type="button">Atualizar lista</button>
+          <div><h1 id="programs-title" data-pixel>Desinstalar</h1><p>Do maior para o menor. Cada programa sai pelo próprio desinstalador e não passa pela Lixeira.</p></div>
+          <button id="programs-refresh" class="button" type="button">Recarregar</button>
         </div>
         <p id="programs-status" class="status" role="status"></p>
         <input id="programs-search" class="search" type="search" placeholder="Procurar por nome ou fabricante" aria-label="Procurar programa" hidden>
@@ -343,7 +314,7 @@
 
       <section id="restos" class="view" aria-labelledby="rest-title" hidden>
         <div class="page-heading">
-          <div><h1 id="rest-title" data-pixel>Restos</h1><p>Pastas do AppData que nenhum programa instalado reclama. É um palpite: confira antes.</p></div>
+          <div><h1 id="rest-title" data-pixel>Restos</h1><p>Pastas no AppData que não combinam com nenhum programa instalado. É um palpite: confira antes de tirar.</p></div>
         </div>
         <div class="controls">
           <label for="rest-age">Sem alterações há</label>
@@ -357,23 +328,18 @@
         <div id="rest-result" class="channel" hidden>
           <ul id="rest-items" class="file-list outcome tall panel channel-list"></ul>
           <aside class="panel dock">
-            <p class="eyebrow">Selecionado</p>
+            <h2>Selecionado</h2>
             <p class="total"><strong id="rest-selected"></strong> <span id="rest-count"></span></p>
-            <svg id="rest-blocks" class="strip" aria-hidden="true"></svg>
-            <p class="file-meta">Destino: Lixeira. Dá para restaurar. Pastas vazias ficam no lugar.</p>
+            <p class="file-meta">Vai para a Lixeira e dá para restaurar. Pastas vazias ficam no lugar.</p>
             <button id="rest-review" class="arcade" type="button" data-pixel disabled>Remover</button>
             <div id="rest-confirm" class="confirm" role="group" aria-labelledby="rest-confirm-text" hidden>
               <p id="rest-confirm-text"></p>
               <button id="rest-yes" class="button primary big" type="button">Enviar para a Lixeira</button>
-              <button id="rest-no" class="button secondary" type="button">Voltar</button>
+              <button id="rest-no" class="button" type="button">Voltar</button>
             </div>
           </aside>
         </div>
-        <article id="rest-intro" class="panel intro">
-          <h2>Ache o que ficou para trás</h2>
-          <p class="file-meta">Procura pastas do AppData que nenhum programa instalado reclama. É um palpite, por isso você confere antes.</p>
-          <ol class="how"><li><b>1</b><span>Escolha há quanto tempo a pasta está parada e aperte Procurar restos.</span></li><li><b>2</b><span>Confira cada pasta e marque as que pode tirar.</span></li><li><b>3</b><span>Confirme: vai para a Lixeira e dá para restaurar.</span></li></ol>
-        </article>
+        <p id="rest-intro" class="intro">Quando o app reconhece jogo salvo, senha ou chave dentro de uma pasta, ela fica de fora da lista.</p>
         <article id="rest-outcome" class="panel" hidden>
           <h2>Resultado</h2><p id="rest-outcome-text"></p>
           <p><a href="#lixeira">Ver e restaurar na tela Lixeira</a></p>
@@ -384,12 +350,12 @@
       <section id="lixeira" class="view" aria-labelledby="trash-title" hidden>
         <div class="page-heading">
           <div><h1 id="trash-title" data-pixel>Lixeira</h1><p>O que o Nítido PC enviou à Lixeira do Windows.</p></div>
-          <button id="trash-refresh" class="button secondary" type="button">Atualizar lista</button>
+          <button id="trash-refresh" class="button" type="button">Recarregar</button>
         </div>
         <p id="trash-status" class="status" role="status"></p>
         <div class="channel">
           <div id="trash-content" class="panel channel-list">
-            <p class="eyebrow">Ainda na Lixeira</p>
+            <h2>Ainda na Lixeira</h2>
             <p id="trash-empty" class="file-meta" hidden>Nenhum arquivo enviado pelo Nítido PC continua na Lixeira.</p>
             <ul id="trash-items" class="file-list outcome"></ul>
             <details id="trash-history" hidden>
@@ -399,13 +365,13 @@
             </details>
           </div>
           <aside class="panel dock">
-            <p class="eyebrow">Na Lixeira pelo Nítido PC</p>
+            <h2>Enviado pelo Nítido PC</h2>
             <p class="total"><strong id="trash-total">—</strong> <span id="trash-count"></span></p>
-            <p class="file-meta">Continua ocupando o disco até ser apagado. Apagado, não há como restaurar.</p>
-            <button id="trash-purge" class="button danger hold" type="button" disabled>Segure para apagar o que o app enviou</button>
-            <p class="eyebrow">Lixeira do Windows inteira</p>
+            <p class="file-meta">Ocupa o disco até ser apagado. Depois de apagado, não volta.</p>
+            <button id="trash-purge" class="button danger hold" type="button" disabled>Segure para apagar só estes</button>
+            <h2>Lixeira inteira do Windows</h2>
             <p id="bin-total" class="file-meta">Medindo…</p>
-            <button id="bin-empty" class="button danger hold" type="button" disabled>Segure para esvaziar a Lixeira inteira</button>
+            <button id="bin-empty" class="button danger hold" type="button" disabled>Segure para esvaziar tudo</button>
             <p class="file-meta">Inclui o que você apagou fora do app, em todas as unidades.</p>
           </aside>
         </div>
@@ -413,48 +379,46 @@
 
       <section id="ao-ligar" class="view" aria-labelledby="startup-title" hidden>
         <div class="page-heading">
-          <div><h1 id="startup-title" data-pixel>Ao ligar</h1><p>Programas registrados para abrir com o Windows.</p></div>
-          <button id="startup-refresh" class="button" type="button">Atualizar lista</button>
+          <div><h1 id="startup-title" data-pixel>Ao ligar</h1><p>Programas que abrem junto com o Windows. Dá para religar quando quiser.</p></div>
+          <button id="startup-refresh" class="button" type="button">Recarregar</button>
         </div>
-        <p class="notice">Desligar é reversível. Cuidado com antivírus, backup, sincronização, teclado, mouse e áudio.</p>
-        <details class="file-meta"><summary>O que aparece aqui</summary><p>Os itens mudam na mesma chave que o Windows usa. Os de todos os usuários pedem administrador na hora. Tarefas agendadas e serviços não aparecem.</p></details>
+        <p class="notice">Antes de desligar, veja se não é antivírus, backup, sincronização ou o programa do teclado, mouse ou áudio.</p>
+        <details><summary>O que não aparece aqui</summary><p class="file-meta">Tarefas agendadas e serviços não entram na lista. Os itens de todos os usuários pedem administrador na hora de mudar.</p></details>
         <p id="startup-status" class="status" role="status"></p>
         <ul id="startup-items" class="file-list outcome tall panel" hidden></ul>
       </section>
 
       <section id="ajustes" class="view" aria-labelledby="tweaks-title" hidden>
         <div class="page-heading">
-          <div><h1 id="tweaks-title" data-pixel>Ajustes</h1><p>Preferências do Windows para o seu usuário. Um por vez, sempre com desfazer.</p></div>
-          <button id="tweaks-refresh" class="button secondary" type="button">Atualizar</button>
+          <div><h1 id="tweaks-title" data-pixel>Ajustes</h1><p>Preferências do Windows só para o seu usuário. O valor de antes fica guardado para desfazer.</p></div>
+          <button id="tweaks-refresh" class="button" type="button">Recarregar</button>
         </div>
-        <p class="notice">Nenhum ajuste pede administrador. Antes de mudar, o app guarda o valor atual. Se for remover o Nítido PC, desfaça antes o que não quiser manter.</p>
+        <p class="notice">Se for remover o Nítido PC, desfaça antes o que não quiser manter.</p>
         <p id="tweaks-status" class="status" role="status"></p>
         <ul id="tweak-items" class="groups"></ul>
       </section>
 
       <section id="ferramentas" class="view" aria-labelledby="tools-title" hidden>
-        <div class="page-heading"><div><h1 id="tools-title" data-pixel>Ferramentas</h1><p>Manutenção com as ferramentas do próprio Windows, rodada daqui.</p></div></div>
-        <p class="notice">O que pede administrador mostra a confirmação do Windows na hora. O Nítido PC continua sem privilégio.</p>
+        <div class="page-heading"><div><h1 id="tools-title" data-pixel>Ferramentas</h1><p>Manutenção com as ferramentas do próprio Windows. Uma por vez, em segundo plano.</p></div></div>
         <p id="tools-status" class="status" role="status"></p>
         <ul id="tool-items" class="groups"></ul>
         <article class="panel version-card" aria-labelledby="version-title">
-          <p class="eyebrow">Nítido PC</p>
-          <h2 id="version-title">Versão <span id="version-current">…</span></h2>
+          <h2 id="version-title">Nítido PC, versão <span id="version-current">…</span></h2>
           <label class="version-auto"><input id="version-auto" type="checkbox" role="switch"> Procurar versão nova ao abrir</label>
           <label class="version-auto"><input id="version-auto-update" type="checkbox" role="switch"> Baixar e instalar atualizações automaticamente</label>
-          <p class="file-meta">Com a atualização automática ativada, o app baixa do GitHub, confere o pacote e reinicia para instalar. Aguarda as tarefas em andamento e mantém o histórico. Nada sobre os seus arquivos é enviado. A versão sem instalar usa download manual.</p>
+          <p class="file-meta">A atualização automática baixa do GitHub, confere o pacote, espera as tarefas em andamento e reinicia o app. O histórico fica. Na versão sem instalar, o download é manual.</p>
           <div class="controls">
             <button id="version-check" class="button primary" type="button">Procurar versão nova</button>
             <button id="version-install" class="button primary" type="button" hidden>Atualizar agora</button>
-            <button id="version-open" class="button secondary" type="button" hidden>Abrir página de download</button>
-            <button id="version-notes" class="button secondary" type="button">Ver novidades</button>
+            <button id="version-open" class="button" type="button" hidden>Abrir página de download</button>
+            <button id="version-notes" class="button" type="button">Ver novidades</button>
           </div>
           <p id="version-status" class="status" role="status"></p>
         </article>
       </section>
 
       <section id="relatorio" class="view" aria-labelledby="report-title" hidden>
-        <div class="page-heading"><div><h1 id="report-title" data-pixel>Relatório</h1><p>Antes e depois de um atendimento, para entregar a um cliente. Em teste: queremos saber se isso ajuda técnicos.</p></div></div>
+        <div class="page-heading"><div><h1 id="report-title" data-pixel>Relatório</h1><p>O antes e o depois de um atendimento, em um arquivo para entregar ao cliente.</p></div></div>
         <p id="report-status" class="status" role="status"></p>
         <article id="report-idle" class="panel" hidden>
           <p>Marque o <strong>antes</strong>, faça a limpeza normalmente e volte aqui para ver o que mudou.</p>
@@ -474,13 +438,13 @@
           <textarea id="report-notes" class="search notes-field" rows="4" maxlength="2000"></textarea>
           <div class="controls">
             <button id="report-download" class="button primary" type="button">Baixar relatório</button>
-            <button id="report-refresh" class="button secondary" type="button">Medir de novo</button>
-            <button id="report-finish" class="button secondary" type="button">Encerrar atendimento</button>
+            <button id="report-refresh" class="button" type="button">Medir de novo</button>
+            <button id="report-finish" class="button" type="button">Encerrar atendimento</button>
           </div>
           <div id="report-confirm" class="confirm" role="group" aria-labelledby="report-confirm-text" hidden>
             <p id="report-confirm-text">Encerrar apaga as anotações deste atendimento. Já baixou o relatório? O que está na Lixeira continua lá.</p>
             <button id="report-yes" class="button primary" type="button">Encerrar</button>
-            <button id="report-no" class="button secondary" type="button">Voltar</button>
+            <button id="report-no" class="button" type="button">Voltar</button>
           </div>
         </article>
       </section>
@@ -492,7 +456,7 @@
       <div class="news-head"><span id="news-mascot"></span><h2 id="news-title">Novidades do Nítido PC</h2><p id="news-versions" class="file-meta"></p></div>
       <div id="news-body" class="news-body" tabindex="0"></div>
       <div class="news-foot">
-        <button id="news-all" class="button secondary" type="button">Todas as alterações ↗</button>
+        <button id="news-all" class="button" type="button">Todas as alterações</button>
         <button id="news-ok" class="button primary" type="button">Entendi</button>
       </div>
     </div>

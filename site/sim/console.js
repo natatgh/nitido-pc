@@ -30,7 +30,7 @@ export function createConsole(host, { interactive = true, onChannel = () => {} }
   const announce = h('p', { className: 'sr', role: 'status' });
   const menu = h('div', { className: 'sim-menu' });
   const shell = h('div', { className: interactive ? 'sim' : 'sim sim-static' },
-    h('p', { className: 'sim-plate', 'aria-hidden': 'true' }, h('span', { textContent: 'Nítido PC · NT-01 · Console de limpeza' }), h('span', { textContent: 'Simulação' })),
+    h('p', { className: 'sim-plate', 'aria-hidden': 'true' }, h('span', { textContent: 'Nítido PC' }), h('span', { textContent: 'Simulação' })),
     h('div', { className: 'sim-shell' }, menu, content), interactive ? announce : null);
 
   const control = (children, onPress, { className, disabled, point, focus, expanded, label } = {}) => {
@@ -77,9 +77,9 @@ export function createConsole(host, { interactive = true, onChannel = () => {} }
 
   function drawMenu() {
     menu.replaceChildren(h('p', { className: 'sim-brand' }, sprite(mascot('pronto'), 'sim-mini'), h('span', { textContent: 'Nítido PC' })),
-      ...channels.map(([id, label], index) => {
+      ...channels.map(([id, label]) => {
         const open = playable.includes(id);
-        const parts = [sprite(icons[id] || icons.ajustes, 'sim-icon'), h('span', { textContent: label }), h('i', { textContent: String(index).padStart(2, '0') })];
+        const parts = [sprite(icons[id] || icons.ajustes, 'sim-icon'), h('span', { textContent: label })];
         const className = 'sim-tab' + (id === channel ? ' current' : '') + (open ? '' : ' locked');
         if (!interactive || !open) return h('span', { className, title: open ? label : label + ': não faz parte da simulação' }, ...parts);
         return h('button', { type: 'button', className, 'aria-current': id === channel ? 'true' : undefined,

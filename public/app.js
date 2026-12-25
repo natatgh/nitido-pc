@@ -18,7 +18,7 @@ import { setupVersion } from './version.js';
 
 const areas = [
   ['downloads', 'Downloads'], ['documents', 'Documentos'], ['desktop', 'Área de Trabalho'],
-  ['pictures', 'Imagens'], ['videos', 'Vídeos'], ['music', 'Músicas'], ['profile', 'Perfil inteiro'],
+  ['pictures', 'Imagens'], ['videos', 'Vídeos'], ['music', 'Músicas'], ['profile', 'Minha pasta de usuário'],
 ];
 const scanButtons = [...document.querySelectorAll('[data-area]')];
 let latestScan;
@@ -72,6 +72,10 @@ function showView() {
     if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   });
+  // In a narrow window the menu is one sliding line: the current screen stays in sight.
+  const menu = document.querySelector('nav');
+  const link = menu.querySelector('[aria-current]');
+  if (link) menu.scrollLeft = link.offsetLeft - (menu.clientWidth - link.offsetWidth) / 2;
   window.scrollTo(0, 0);
   byId('conteudo').scrollTop = 0;
   // In a narrow program window the whole screen area scrolls instead of the page.
@@ -95,9 +99,6 @@ function decorate() {
     link.replaceChildren(sprite(icons[link.dataset.icon], 'icon'), element('span', { className: 'nav-text', textContent: name }));
   });
   document.querySelectorAll('[data-sprite]').forEach((node) => node.append(sprite(mascot('pronto'), 'mini')));
-  document.querySelectorAll('.view:not(#inicio) .page-heading').forEach((heading) => {
-    heading.prepend(sprite(icons[heading.closest('.view').id], 'badge'));
-  });
 }
 
 decorate();
@@ -124,7 +125,7 @@ function offerDrives({ drives }) {
     }
   }
   showDrives(drives);
-  text('drives-detail', drives.length ? '' : 'Nenhum outro disco conectado foi encontrado. Todos os discos inclui seu perfil no disco do Windows.');
+  text('drives-detail', drives.length ? '' : 'Nenhum outro disco conectado.');
 }
 
 async function refreshDrives() {
@@ -132,14 +133,14 @@ async function refreshDrives() {
   try {
     offerDrives(await request('/api/map/areas', {}));
   } catch {
-    text('drives-detail', 'Não foi possível listar os outros discos. Clique em Procurar discos de novo para tentar novamente.');
+    text('drives-detail', 'Não foi possível listar os outros discos. Use Procurar de novo.');
   } finally {
     byId('drives-refresh').hidden = false;
     byId('drives-refresh').disabled = false;
   }
 }
 offer(areas);
-offer([['all', 'Todos os discos · seu perfil e as outras unidades conectadas']], '[data-all]');
+offer([['all', 'Todos os discos']], '[data-all]');
 document.querySelectorAll('[data-all]').forEach((select) => { select.value = 'all'; });
 // Other drives are only offered while they are plugged in.
 refreshDrives();

@@ -1,6 +1,5 @@
 import { badge, byId, element, request, status, text } from './api-client.js';
 import { appIcon, loadIcons } from './app-icons.js';
-import { blocks } from './pixel.js';
 import { openTerminal, withTerminal } from './terminal.js';
 
 const pollEvery = 3000;
@@ -12,7 +11,7 @@ let terminal = null;
 
 /** The console stays open while the queue runs. */
 function watch() {
-  if (busy && !terminal) terminal = openTerminal('updates-status', 'ATUALIZANDO', 'updates');
+  if (busy && !terminal) terminal = openTerminal('updates-status', 'Atualizando', 'updates');
   if (!busy && terminal) {
     terminal.close();
     terminal = null;
@@ -26,8 +25,6 @@ function update() {
   const count = items.filter((item) => selected.has(item.id)).length;
   text('updates-selected', String(count));
   text('updates-count', count === 1 ? 'programa' : 'programas');
-  const lit = count ? Math.max(1, Math.round((count / items.length) * 24)) : 0;
-  blocks(byId('updates-blocks'), 24, (index) => (index < lit ? 'junk' : 'off'));
   byId('updates-review').hidden = false;
   byId('updates-review').disabled = busy || count === 0;
   const choosable = items.filter(open);
@@ -81,10 +78,10 @@ async function refresh() {
 
 async function check() {
   byId('updates-check').disabled = true;
-  status('updates-status', 'Perguntando ao winget. Pode levar um minuto…');
+  status('updates-status', 'Consultando o winget. Pode levar um minuto…');
   try {
     selected.clear();
-    present(await withTerminal('updates-status', 'PERGUNTANDO AO WINGET', () => request('/api/updates/check', {}), 'updates'));
+    present(await withTerminal('updates-status', 'Consultando o winget', () => request('/api/updates/check', {}), 'updates'));
     status('updates-status', summary());
     loadIcons('/api/updates/icons');
   } catch (error) {

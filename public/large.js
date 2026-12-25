@@ -1,10 +1,8 @@
 import { byId, bytes, element, files, missingParts, request, status, text } from './api-client.js';
 import { measuring } from './diskmap.js';
-import { blocks } from './pixel.js';
 import { withTerminal } from './terminal.js';
 
 const megabyte = 1024 ** 2;
-const selectionBlocks = 24;
 
 let scan = null;
 let found = [];
@@ -19,8 +17,6 @@ function update() {
   const size = total(items);
   text('big-selected', bytes(size));
   text('big-count', files(items.length));
-  const lit = size ? Math.max(1, Math.round((size / total(found)) * selectionBlocks)) : 0;
-  blocks(byId('big-blocks'), selectionBlocks, (index) => (index < lit ? 'junk' : 'off'));
   byId('big-review').hidden = false;
   byId('big-review').disabled = working || items.length === 0;
   byId('big-confirm').hidden = true;
@@ -83,7 +79,7 @@ async function filter() {
   });
   found = result.files;
   text('big-total', bytes(result.totalBytes));
-  let summary = result.totalFiles ? 'em ' + files(result.totalFiles) + '.' : 'Nada com esse tamanho e essa idade. Afrouxe os filtros.';
+  let summary = result.totalFiles ? 'em ' + files(result.totalFiles) + '.' : 'Nada com esse tamanho e esse tempo parado. Tente um tamanho menor ou menos tempo.';
   if (result.totalFiles > found.length) summary += ' A lista mostra os ' + found.length + ' maiores.';
   text('big-summary', summary);
   byId('big-items').replaceChildren(...found.map(fileRow));
@@ -100,7 +96,7 @@ const search = () => run(measuring(byId('big-root').value), async () => {
   scan = null;
   clear();
   byId('big-outcome').hidden = true;
-  return withTerminal('big-status', 'PROCURANDO GRANDES', async () => {
+  return withTerminal('big-status', 'Procurando grandes', async () => {
     scan = await request('/api/map/scan', { rootId: byId('big-root').value });
     return filter();
   }, 'work', true);
@@ -109,7 +105,7 @@ const search = () => run(measuring(byId('big-root').value), async () => {
 const send = () => {
   const itemIds = [...selected];
   return run('Conferindo os arquivos e enviando para a Lixeira…', async () => {
-    const result = await withTerminal('big-status', 'ENVIANDO À LIXEIRA',
+    const result = await withTerminal('big-status', 'Enviando à Lixeira',
       () => request('/api/map/removeLarge', { scanId: scan.scanId, itemIds }));
     scan = null;
     clear();

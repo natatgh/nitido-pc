@@ -17,7 +17,7 @@ function button(label, className, action) {
 
 async function send(action, tweak, message) {
   document.querySelectorAll('#tweak-items button').forEach((node) => { node.disabled = true; });
-  status('tweaks-status', 'Conversando com o Windows…');
+  status('tweaks-status', 'Mudando o ajuste…');
   try {
     const result = await request('/api/tweaks/' + action, { id: tweak.id });
     await loadTweaks(message(result));
@@ -52,9 +52,9 @@ function card(tweak) {
   return element('li', { className: 'category tweak ' + tweak.state },
     element('div', { className: 'result-heading' }, element('h2', { textContent: tweak.label }),
       element('span', { className: 'badge-state', textContent: stateLabel(tweak) })),
-    line('Para que serve', tweak.purpose),
-    line('Cuidado', tweak.caution),
-    element('details', {}, element('summary', { textContent: 'Entenda antes de aplicar' }),
+    element('p', { textContent: tweak.purpose }),
+    element('p', { className: 'file-meta', textContent: tweak.caution }),
+    element('details', {}, element('summary', { textContent: 'O que muda no Windows' }),
       line('O que esperar', tweak.expect), line('Quando vale', tweak.applies), changes),
     ...actions(tweak));
 }
